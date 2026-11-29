@@ -431,12 +431,19 @@
   d.addEventListener('cryo:intro', () => {
     $$('.hero-h .hl').forEach((el) => {
       const k = split(el), kit = letterKit(k, HERO);
-      k.kern = fine;
+      k.kern = true;
       heroKs.push({ k, kit, s: swell(k, kit, HERO) });
     });
     let delay = 60;
     heroKs.forEach(({ k, kit }) => {
-      if (fine ? lock(k) : shown(k.vis)) { bloom(k, kit, delay, 22); delay += k.words.length * 44; }
+      if (lock(k)) { bloom(k, kit, delay, 22); delay += k.words.length * 44; }
+    });
+    if (!reduced) io([$('.hero')], { threshold: 0.2 }, (el, on) => {
+      breathOn = on;
+      if (on && !breathT) {
+        breathT = setTimeout(breathe, 2400);
+        if (M.idleEach && !prePinT) prePinT = setTimeout(() => { prePinT = 0; M.idleEach(heroKs, (x) => { if (!x.k.busy && !x.k.slot && breathOn) pin(x.k, HERO); }, 1); }, 1400);
+      }
     });
   });
 
