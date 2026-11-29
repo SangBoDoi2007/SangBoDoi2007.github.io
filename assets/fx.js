@@ -335,6 +335,7 @@
       k.busy--; k.bloomed = true;
       if (!k.busy && relockPending) { relockPending = false; relock(); }
       if (done) done();
+      prePinSoon(k);
     }, totalT);
     setTimeout(function clear() {
       const m = k.words.map((w) => M.mo(w));
@@ -598,6 +599,7 @@
         if (o) o.unobserve(el);
         bloom(k, kit, 0, 70, () => {
           fitFin();
+          if (!fine && pin(k, FIN)) kit.forEach((L, i) => setTimeout(() => { L.u.to(0.55, SPEC.m3SlowSpatial); }, i * 110));
         });
       });
     }
@@ -998,7 +1000,9 @@
       return sw && !sw.k.busy ? sw : null;
     };
     const swellAt = (sw, x, y) => {
-      if (sw.k.busy || !pin(sw.k, sw.opt)) return false;
+      if (sw.k.busy) return false;
+      if (!sw.k.locked) lock(sw.k);
+      if (!pin(sw.k, sw.opt)) return false;
       swellTo(sw, x, y, sw.k.el.getBoundingClientRect(), true, TAP_UP);
       return true;
     };
