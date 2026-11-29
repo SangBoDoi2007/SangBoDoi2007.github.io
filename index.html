@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="google" content="notranslate">
-<title>Cryo: Chế độ game & đo FPS — ASTVN Studios</title>
-<meta name="description" content="Cryo đổi độ phân giải kết xuất của game, đóng băng app chạy ngầm, khoá tần số quét và bật Không làm phiền trong lúc game bạn chọn đang mở, rồi trả lại khi bạn thoát. Cần Shizuku, không cần root.">
+<title>Cryo: Chế độ game & Launcher — ASTVN Studios</title>
+<meta name="description" content="Cryo gom game bạn chơi về một chỗ, đổi độ phân giải kết xuất của game, đóng băng app chạy ngầm, chỉnh thiết lập riêng từng game, khoá tần số quét và bật Không làm phiền, rồi trả lại khi bạn thoát. Không cần root.">
 <link rel="canonical" href="https://sangbodoi2007.github.io/">
 <meta name="theme-color" content="#121318">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cryo — ASTVN Studios">
-<meta property="og:title" content="Cryo: Chế độ game & đo FPS">
-<meta property="og:description" content="Vào game là bật. Thoát game là trả lại. Cần Shizuku, không cần root.">
+<meta property="og:title" content="Cryo: Chế độ game & Launcher">
+<meta property="og:description" content="Game của bạn ở một chỗ. Vào game là bật, thoát game là trả lại. Không cần root.">
 <meta property="og:url" content="https://sangbodoi2007.github.io/">
 <meta property="og:image" content="https://sangbodoi2007.github.io/assets/og-vi.jpg?v=f5ae81be">
 <meta property="og:image:width" content="1024">
@@ -43,8 +43,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:slnt,wdth,wght,ROND@-10..0,25..151,100..1000,0..100&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..600,0..1,0&icon_names=ac_unit,account_balance,add,alarm,all_inclusive,battery_charging_full,battery_full,bedtime,block,bolt,calendar_month,call,chat,check,chevron_right,close,dashboard,developer_board,expand_more,flight,forum,group,keep,layers,light_mode,lock,mail,map,memory,monitoring,music_note,newspaper,notifications_active,notifications_off,open_in_new,photo,picture_in_picture,play_arrow,restart_alt,settings,shopping_bag,signal_cellular_alt,smart_display,speed,sports_esports,sync,thermometer,thermostat,touch_app,translate,tune,undo,verified_user,wifi&display=block">
-<link rel="stylesheet" href="assets/site.css?v=ed2a38f9">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..600,0..1,0&icon_names=ac_unit,account_balance,add,alarm,all_inclusive,battery_charging_full,battery_full,bedtime,block,bolt,calendar_month,call,cancel,chat,check,check_circle,chevron_right,close,dark_mode,dashboard,developer_board,diamond,expand_less,expand_more,flight,forum,group,keep,layers,light_mode,lock,mail,map,memory,monitoring,music_note,newspaper,notifications_active,notifications_off,open_in_new,photo,picture_in_picture,play_arrow,restart_alt,rocket_launch,settings,shopping_bag,signal_cellular_alt,smart_display,speed,sports_esports,subscriptions,sync,thermometer,thermostat,touch_app,translate,tune,undo,verified_user,warning,wifi&display=block">
+<link rel="stylesheet" href="assets/site.css?v=60e2f540">
 </head>
 <body>
 <div class="amb" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -58,6 +58,7 @@
     </a>
     <nav class="top-nav" aria-label="Mục lục / Contents">
       <a href="#features"><span lang="vi">Tính năng</span><span lang="en">Features</span></a>
+      <a href="#guide"><span lang="vi">Hướng dẫn</span><span lang="en">Guides</span></a>
       <a href="#shizuku">Shizuku</a>
       <a href="#pricing"><span lang="vi">Miễn phí & PRO</span><span lang="en">Free & PRO</span></a>
       <a href="#faq"><span lang="vi">Câu hỏi</span><span lang="en">FAQ</span></a>
@@ -91,19 +92,20 @@
       <span lang="vi"><span class="hl"><span class="x-c" data-x="c">Vào game</span> <span class="x-t" data-x="t">là</span> <span class="x-w" data-x="w">bật.</span></span> <span class="hl">Thoát game <span class="x-t" data-x="t">là</span> <span class="x-c" data-x="c">trả lại.</span></span></span>
       <span lang="en"><span class="hl"><span class="x-c" data-x="c">On</span> <span class="x-t" data-x="t">when you</span> <span class="x-w" data-x="w">play.</span></span> <span class="hl">Undone <span class="x-t" data-x="t">when you</span> <span class="x-c" data-x="c">leave.</span></span></span>
     </h1>
-    <p class="lead hero-in" lang="vi">Cryo chỉnh những thiết lập Android bình thường phải dùng lệnh ADB mới đổi được: độ phân giải kết xuất của game, app nào được chạy ngầm, tần số quét, Không làm phiền. Chúng bật trong lúc game bạn chọn đang mở, và về như cũ khi bạn thoát.</p>
-    <p class="lead hero-in" lang="en">Cryo changes Android settings that normally take an ADB command: a game's render resolution, which apps may run in the background, refresh rate, Do Not Disturb. They switch on while a game you picked is open, and go back the way they were when you leave.</p>
+    <p class="lead hero-in" lang="vi">Cryo gom game của bạn về một chỗ và đổi những thiết lập Android bình thường phải dùng lệnh ADB mới chỉnh được: độ phân giải kết xuất, đóng băng app nền, thiết lập riêng từng game, khoá tần số quét và Không làm phiền. Chúng bật trong lúc game bạn chọn đang mở, và về như cũ khi bạn thoát.</p>
+    <p class="lead hero-in" lang="en">Cryo puts your games in one place and changes Android settings that normally take an ADB command: game render resolution, background app freezing, per-game profiles, refresh rate and Do Not Disturb. They switch on while a game you picked is open, and go back the way they were when you leave.</p>
     <div class="hero-cta hero-in">
       <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.astvn.cryo" target="_blank" rel="noopener">
-        <img lang="vi" src="https://play.google.com/intl/en_us/badges/static/images/badges/vi_badge_web_generic.png" alt="Tải nội dung trên Google Play" width="646" height="250">
-        <img lang="en" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" width="646" height="250">
+        <img lang="vi" src="https://play.google.com/intl/en_us/badges/static/images/badges/vi_badge_web_generic.png" alt="Tải nội dung trên Google Play" width="646" height="250" fetchpriority="high">
+        <img lang="en" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" width="646" height="250" fetchpriority="high">
       </a>
       <a class="btn btn-text" href="#features"><span lang="vi">Xem Cryo làm gì</span><span lang="en">See what it does</span></a>
     </div>
     <ul class="facts hero-in">
-      <li><span lang="vi">Cần Shizuku</span><span lang="en">Needs Shizuku</span></li>
       <li><span lang="vi">Không cần root</span><span lang="en">No root</span></li>
-      <li><span lang="vi">Miễn phí, có quảng cáo</span><span lang="en">Free with ads</span></li>
+      <li><span lang="vi">Chế độ hệ thống cần Shizuku</span><span lang="en">System modes need Shizuku</span></li>
+      <li><span lang="vi">10 ngôn ngữ · Android 8–17</span><span lang="en">10 languages · Android 8–17</span></li>
+      <li><span lang="vi">Miễn phí hoặc PRO</span><span lang="en">Free or PRO</span></li>
     </ul>
   </div>
 
@@ -641,6 +643,127 @@
   </div>
 </section>
 
+<!-- ============ Giao diện hướng dẫn & Thiết lập riêng từng game (đồng bộ app v1.0.80) ============ -->
+<section class="guide-sec wrap" id="guide" aria-labelledby="guide-title" data-amb="s">
+  <div class="guide-intro">
+    <h2 id="guide-title" class="h2"><span lang="vi">Hiểu rõ <span class="x-c" data-x="c">trước khi bật.</span></span><span lang="en">Clear <span class="x-c" data-x="c">before you flip it on.</span></span></h2>
+    <p class="lead" lang="vi">Mỗi tính năng trong Cryo đều có hướng dẫn ngay trong app: hành trình làm quen 14 bước lúc mới cài, bảng giải thích minh bạch khi lần đầu chạm (nhấn giữ để đọc lại bất cứ lúc nào), và thiết lập riêng cho từng game.</p>
+    <p class="lead" lang="en">Every control in Cryo comes with built-in guidance: a 14-step first-run tour, a clear breakdown the first time you tap a feature (long-press any control to reread it anytime), and per-game overrides.</p>
+  </div>
+
+  <div class="guide-grid">
+    <!-- Trái: Mô phỏng Màn hình Hướng dẫn lần đầu (OnboardingScreen.kt) -->
+    <div class="guide-col">
+      <div class="guide-col-head">
+        <span class="gd-eyebrow"><span class="ms" aria-hidden="true">rocket_launch</span><span lang="vi">HÀNH TRÌNH KHÁM PHÁ CRYO</span><span lang="en">FIRST-RUN GUIDED TOUR</span></span>
+        <p lang="vi">Vuốt hoặc bấm để đi qua từng bước, kèm nút đổi Sáng/Tối ngay trên thanh đầu màn hình.</p>
+        <p lang="en">Step through the tour, complete with the Light/Dark theme switch right in the top bar.</p>
+      </div>
+      <div class="dev dev-port onb-phone" id="onb-demo" data-accent="primary" data-mode="dark">
+        <div class="scr onb-scr">
+          <div class="onb-aurora" aria-hidden="true"></div>
+          <div class="sb"><span>11:44</span><span class="sb-ic"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+          <div class="onb-top">
+            <span class="onb-chip" id="onb-chip">01 / 14</span>
+            <div class="onb-top-act">
+              <button type="button" class="onb-theme" id="onb-theme" aria-label="Đổi sáng tối / Toggle light or dark theme" aria-pressed="false"><span class="ms">light_mode</span></button>
+              <button type="button" class="onb-skip" id="onb-skip"><span lang="vi">Bỏ qua</span><span lang="en">Skip</span></button>
+            </div>
+          </div>
+          <div class="onb-stage">
+            <div class="onb-body" id="onb-body" aria-live="polite">
+              <div class="onb-ic-wrap"><span class="ms" id="onb-ic">rocket_launch</span></div>
+              <h3 class="onb-h" id="onb-h">Chào mừng đến với Cryo</h3>
+              <p class="onb-sub" id="onb-sub">Hai phút làm quen: mỗi tính năng làm gì và nằm ở đâu.</p>
+              <ul class="onb-list" id="onb-list"></ul>
+              <div class="onb-note" id="onb-note" hidden></div>
+            </div>
+            <div class="onb-rail" id="onb-rail" role="tablist" aria-label="Các bước hướng dẫn / Tour steps"></div>
+          </div>
+          <div class="onb-foot">
+            <button type="button" class="onb-back" id="onb-back" aria-label="Bước trước / Previous step"><span class="ms">expand_less</span></button>
+            <button type="button" class="onb-cta" id="onb-next"><span id="onb-next-lbl">Tiếp theo</span><span class="ms" id="onb-next-ic">chevron_right</span></button>
+          </div>
+        </div>
+      </div>
+      <p class="gd-caption"><span lang="vi">Mô phỏng 7 chặng tiêu biểu trong hành trình 14 bước của mục Thiết lập › Khám phá Cryo.</span><span lang="en">Interactive preview of 7 key stops from the 14-step Settings › Explore Cryo tour.</span></p>
+    </div>
+
+    <!-- Phải: Hướng dẫn từng tính năng (FeatureGuideDialog.kt) + Thiết lập riêng từng game (GameProfileDialog.kt) -->
+    <div class="guide-col guide-stack">
+      <div class="fg-panel" id="fg-demo">
+        <div class="fg-top">
+          <div>
+            <span class="gd-eyebrow"><span class="ms" aria-hidden="true">touch_app</span><span lang="vi">NHẤN GIỮ ĐỂ ĐỌC HƯỚNG DẪN TÍNH NĂNG</span><span lang="en">LONG-PRESS ANY CONTROL TO REREAD</span></span>
+            <p class="fg-intro" lang="vi">Chỉ bung một lần ở lần đầu chạm tính năng. Luôn nói thẳng cả tác dụng lẫn giới hạn trước khi bật.</p>
+            <p class="fg-intro" lang="en">Appears once on first tap, never spams on launch. Shows both what it helps with and its limits before you turn it on.</p>
+          </div>
+        </div>
+        <div class="fg-tabs" role="tablist" aria-label="Chọn hướng dẫn / Choose guide">
+          <button type="button" role="tab" data-fg="res" aria-selected="true"><span lang="vi">Độ phân giải</span><span lang="en">Resolution</span></button>
+          <button type="button" role="tab" data-fg="focus" aria-selected="false">Focus Mode</button>
+          <button type="button" role="tab" data-fg="ov" aria-selected="false"><span lang="vi">Cửa sổ nổi</span><span lang="en">Overlay</span></button>
+          <button type="button" role="tab" data-fg="bg" aria-selected="false"><span lang="vi">Chạy nền</span><span lang="en">Background</span></button>
+        </div>
+        <div class="fg-card" id="fg-card" aria-live="polite">
+          <div class="fg-head">
+            <span class="fg-ic"><span class="ms" id="fg-ic">layers</span></span>
+            <div>
+              <span class="fg-badge"><span lang="vi">HƯỚNG DẪN TÍNH NĂNG</span><span lang="en">FEATURE GUIDE</span></span>
+              <b class="fg-title" id="fg-title">Độ phân giải game</b>
+            </div>
+          </div>
+          <p class="fg-tag" id="fg-tag"></p>
+          <div class="fg-blocks" id="fg-blocks"></div>
+        </div>
+      </div>
+
+      <!-- Thiết lập riêng cho từng game (GameProfile, cập nhật v1.0.80 với đủ L1–L4) -->
+      <div class="gp-card" id="gp-demo">
+        <div class="gp-head">
+          <img src="assets/polar-icon.webp?v=97926a98" alt="" width="40" height="40" loading="lazy">
+          <div>
+            <span class="gd-eyebrow"><span lang="vi">MỚI · THIẾT LẬP CHO GAME NÀY</span><span lang="en">NEW · SETTINGS FOR THIS GAME</span></span>
+            <b>Polar Run</b>
+          </div>
+          <span class="gp-pill" id="gp-status"></span>
+        </div>
+        <p class="gp-sub" lang="vi">Chỉ áp dụng khi bạn chơi game này. Chọn Mặc định để theo công tắc chính, hoặc ghi đè riêng từng mục (đủ cả 4 mức Focus L1–L4).</p>
+        <p class="gp-sub" lang="en">Used only while you play this game. Keep Default to follow your main switches, or override individually (including all 4 Focus levels L1–L4).</p>
+        <div class="gp-group">
+          <span class="gp-lbl"><span lang="vi">Độ phân giải game</span><span lang="en">Game resolution</span></span>
+          <div class="gp-chips" data-gp="res" role="radiogroup" aria-label="Độ phân giải riêng / Per-game resolution">
+            <button type="button" role="radio" data-v="def" aria-checked="true"><span lang="vi">Mặc định (70%)</span><span lang="en">Default (70%)</span></button>
+            <button type="button" role="radio" data-v="50" aria-checked="false">50%</button>
+            <button type="button" role="radio" data-v="85" aria-checked="false">85%</button>
+            <button type="button" role="radio" data-v="none" aria-checked="false"><span lang="vi">Không hạ</span><span lang="en">Don't lower</span></button>
+          </div>
+        </div>
+        <div class="gp-group">
+          <span class="gp-lbl">Focus Mode</span>
+          <div class="gp-chips" data-gp="focus" role="radiogroup" aria-label="Mức Focus riêng / Per-game Focus level">
+            <button type="button" role="radio" data-v="def" aria-checked="true"><span lang="vi">Mặc định (Tối đa)</span><span lang="en">Default (Extreme)</span></button>
+            <button type="button" role="radio" data-v="0" aria-checked="false"><span lang="vi">Tắt</span><span lang="en">Off</span></button>
+            <button type="button" role="radio" data-v="1" aria-checked="false"><span lang="vi">L1 Nhẹ</span><span lang="en">L1 Light</span></button>
+            <button type="button" role="radio" data-v="2" aria-checked="false"><span lang="vi">L2 Vừa</span><span lang="en">L2 Medium</span></button>
+            <button type="button" role="radio" data-v="3" aria-checked="false"><span lang="vi">L3 Mạnh</span><span lang="en">L3 Strong</span></button>
+            <button type="button" role="radio" data-v="4" aria-checked="false"><span lang="vi">L4 Tối đa</span><span lang="en">L4 Extreme</span></button>
+          </div>
+        </div>
+        <div class="gp-group">
+          <span class="gp-lbl"><span lang="vi">Khoá 60 Hz &amp; Cửa sổ nổi</span><span lang="en">60 Hz lock &amp; Floating monitor</span></span>
+          <div class="gp-chips" data-gp="extra" role="radiogroup" aria-label="Tùy chọn thêm / Extra toggles">
+            <button type="button" role="radio" data-v="def" aria-checked="true"><span lang="vi">Theo thiết lập chính</span><span lang="en">Same as main</span></button>
+            <button type="button" role="radio" data-v="60" aria-checked="false"><span lang="vi">Bật 60 Hz</span><span lang="en">60 Hz On</span></button>
+            <button type="button" role="radio" data-v="hide" aria-checked="false"><span lang="vi">Ẩn cửa sổ nổi</span><span lang="en">Hide monitor</span></button>
+          </div>
+        </div>
+        <p class="gp-foot" id="gp-summary"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ Hoàn tác ============ -->
 <section class="undo-zone zone-light" aria-labelledby="undo-title" data-amb="t">
 <div class="orbs" aria-hidden="true">
@@ -729,22 +852,69 @@
     <div class="plan plan-free">
       <h3><span lang="vi"><span class="x-t" data-x="t">Miễn phí</span></span><span lang="en"><span class="x-t" data-x="t">Free</span></span></h3>
       <ul class="perks">
-        <li><span class="ms" aria-hidden="true">check</span><span lang="vi">Mọi tính năng, có quảng cáo.</span><span lang="en">Every feature, with ads.</span></li>
-        <li><span class="ms" aria-hidden="true">bolt</span><span lang="vi">Tích chọn một game, bật một tính năng hay đóng băng một app dùng một lượt trong số lượt miễn phí có hạn.</span><span lang="en">Ticking a game, switching on a feature or freezing an app uses one action from a limited free balance.</span></li>
-        <li><span class="ms" aria-hidden="true">smart_display</span><span lang="vi">Xem video có thưởng để nhận thêm lượt.</span><span lang="en">A rewarded video adds more.</span></li>
+        <li><span class="ms" aria-hidden="true">check</span><span lang="vi">Đủ mọi tính năng, có quảng cáo. Thêm game <b>không tốn lượt</b> khi chưa kết nối Shizuku.</span><span lang="en">Every feature, with ads. Adding a game is <b>free</b> while Shizuku is not connected.</span></li>
+        <li><span class="ms" aria-hidden="true">bolt</span><span lang="vi">Bật một tính năng, đóng băng một app, hoặc thêm game khi đã kết nối Shizuku dùng 1 lượt trong số lượt miễn phí.</span><span lang="en">Turning on a feature, freezing an app, or adding a game with Shizuku connected uses 1 action from your free balance.</span></li>
+        <li><span class="ms" aria-hidden="true">smart_display</span><span lang="vi">Xem video có thưởng để nhận thêm lượt bất cứ lúc nào.</span><span lang="en">Watch a rewarded video to add more actions anytime.</span></li>
       </ul>
+      <div class="free-note">
+        <span class="ms" aria-hidden="true">verified_user</span>
+        <span lang="vi">Không cần tài khoản, không giới hạn tính năng theo gói — bản Miễn phí và Cryo PRO dùng chung cùng một bộ công cụ.</span>
+        <span lang="en">No account required, no feature paywall — Free and Cryo PRO include the exact same toolset.</span>
+      </div>
     </div>
-    <div class="plan plan-pro">
+    <div class="plan plan-pro" id="pro-plan-card" data-plan="monthly">
       <span class="pro-aura" aria-hidden="true"></span>
       <span class="pro-shine" aria-hidden="true"></span>
       <div class="orbs" aria-hidden="true"><div class="orb o8" data-shape="sunny cookie9" data-c="tertiary primary" data-depth=".15" data-rot="-12"></div></div>
       <span class="shape pro-badge" data-shape="3" aria-hidden="true"><svg viewBox="0 0 100 100"><path/></svg><b>PRO</b></span>
       <h3>Cryo <span class="x-w" data-x="w">PRO</span></h3>
-      <ul class="perks">
-        <li><span class="ms" aria-hidden="true">block</span><span lang="vi">Không quảng cáo.</span><span lang="en">No ads.</span></li>
-        <li><span class="ms" aria-hidden="true">all_inclusive</span><span lang="vi">Không giới hạn lượt.</span><span lang="en">No action limit.</span></li>
-        <li><span class="ms" aria-hidden="true">shopping_bag</span><span lang="vi">Mua qua Google Play và gắn với tài khoản Google Play trên máy.</span><span lang="en">Bought through Google Play and tied to the Play account on your phone.</span></li>
+
+      <!-- Bộ chọn 3 gói tương tác y hệt QuotaRefillDialog.kt (v1.0.79 / v1.0.80) -->
+      <div class="pm-plans" role="radiogroup" aria-label="Chọn gói Cryo PRO / Choose your Cryo PRO plan">
+        <button type="button" role="radio" class="pm-opt" data-plan="weekly" aria-checked="false">
+          <span class="pm-rad" aria-hidden="true"></span>
+          <span class="pm-tx">
+            <b><span lang="vi">Theo tuần</span><span lang="en">Weekly</span></b>
+            <small><span lang="vi">Linh hoạt · gia hạn hàng tuần</span><span lang="en">Flexible · renews weekly</span></small>
+          </span>
+          <span class="pm-pr">
+            <b><span lang="vi">8.000 ₫</span><span lang="en">Play price</span></b>
+            <small><span lang="vi">/ tuần</span><span lang="en">/ week</span></small>
+          </span>
+        </button>
+
+        <button type="button" role="radio" class="pm-opt" data-plan="monthly" aria-checked="true">
+          <span class="pm-rad" aria-hidden="true"></span>
+          <span class="pm-tx">
+            <b><span lang="vi">Theo tháng</span><span lang="en">Monthly</span> <em class="pm-badge"><span lang="vi">Phổ biến</span><span lang="en">Popular</span></em></b>
+            <small><span lang="vi">Tiết kiệm hơn · gia hạn hàng tháng</span><span lang="en">Save more · renews monthly</span></small>
+          </span>
+          <span class="pm-pr">
+            <b><span lang="vi">20.000 ₫</span><span lang="en">Play price</span></b>
+            <small><span lang="vi">/ tháng</span><span lang="en">/ month</span></small>
+          </span>
+        </button>
+
+        <button type="button" role="radio" class="pm-opt" data-plan="lifetime" aria-checked="false">
+          <span class="pm-rad" aria-hidden="true"></span>
+          <span class="pm-tx">
+            <b><span lang="vi">Vĩnh viễn</span><span lang="en">Lifetime</span> <em class="pm-badge pm-badge-alt"><span lang="vi">Một lần</span><span lang="en">One-time</span></em></b>
+            <small><span lang="vi">Trả một lần · dùng mãi mãi</span><span lang="en">One payment · yours forever</span></small>
+          </span>
+          <span class="pm-pr">
+            <b><span lang="vi">Một lần</span><span lang="en">One-time</span></b>
+            <small><span lang="vi">Google Play</span><span lang="en">Google Play</span></small>
+          </span>
+        </button>
+      </div>
+
+      <ul class="perks pm-perks">
+        <li><span class="ms" aria-hidden="true">block</span><span lang="vi">Không quảng cáo trong Cryo.</span><span lang="en">No ads in Cryo.</span></li>
+        <li><span class="ms" aria-hidden="true">all_inclusive</span><span lang="vi">Không giới hạn lượt thao tác.</span><span lang="en">Unlimited actions.</span></li>
+        <li id="pm-perk-3"><span class="ms" aria-hidden="true">subscriptions</span><span class="pm-p3-sub"><span lang="vi">Hủy bất cứ lúc nào trên Google Play; có thể nâng lên gói Tháng hoặc Vĩnh viễn ngay trong app.</span><span lang="en">Cancel anytime on Google Play; upgrade to Monthly or Lifetime right inside Cryo.</span></span><span class="pm-p3-life"><span lang="vi">Dùng trọn đời, trả một lần và gắn với tài khoản Google Play trên máy.</span><span lang="en">Lifetime access, one payment tied to the Google Play account on your device.</span></span></li>
       </ul>
+
+      <p class="pm-disc" id="pm-disc" aria-live="polite"></p>
     </div>
   </div>
   <div class="privacy" id="privacy">
@@ -812,10 +982,17 @@
       </div>
     </details>
     <details>
-      <summary><span lang="vi">Máy tôi có dùng được không?</span><span lang="en">Will it work on my phone?</span><span class="qa-ic" aria-hidden="true"><span class="ms">add</span></span></summary>
+      <summary><span lang="vi">Gói Cryo PRO theo tuần, theo tháng và Vĩnh viễn khác nhau thế nào?</span><span lang="en">How do the Weekly, Monthly and Lifetime Cryo PRO plans differ?</span><span class="qa-ic" aria-hidden="true"><span class="ms">add</span></span></summary>
       <div class="qa-a">
-        <p lang="vi">Cryo cài được từ Android 8. Bật Shizuku bằng Gỡ lỗi không dây cần Android 11 trở lên; máy cũ hơn bật bằng máy tính. Bộ đệm game nên dùng trên Android 13 trở lên. Một số hãng chặn các lệnh này, và chỉ số nào máy không cho đọc thì Cryo ẩn đi.</p>
-        <p lang="en">Cryo installs on Android 8 and newer. Starting Shizuku with Wireless debugging needs Android 11 or newer; older phones start it from a computer. Game buffer is recommended on Android 13 and newer. Some phone makers block these commands, and values a phone does not expose are hidden.</p>
+        <p lang="vi">Cả ba gói đều cho cùng quyền lợi PRO: gỡ toàn bộ quảng cáo và mở không giới hạn lượt thao tác. Gói Theo tuần và Theo tháng tự động gia hạn qua Google Play và hủy bất cứ lúc nào trong phần Gói thuê bao trên Google Play; đang ở gói Tuần có thể nâng lên gói Tháng hoặc Vĩnh viễn ngay trong Cryo mà không bị mua trùng. Gói Vĩnh viễn thanh toán một lần duy nhất, không gia hạn, gắn với tài khoản Google Play trên máy.</p>
+        <p lang="en">All three plans unlock the exact same PRO benefits: no ads and unlimited actions. Weekly and Monthly auto-renew through Google Play and can be canceled anytime under Google Play subscriptions; weekly subscribers can switch to Monthly or upgrade to Lifetime right inside Cryo without duplicate billing. Lifetime is a one-time payment with no renewal, tied to your Google Play account.</p>
+      </div>
+    </details>
+    <details>
+      <summary><span lang="vi">Máy tôi có dùng được không? Cryo hỗ trợ những ngôn ngữ nào?</span><span lang="en">Will it work on my phone? Which languages are supported?</span><span class="qa-ic" aria-hidden="true"><span class="ms">add</span></span></summary>
+      <div class="qa-a">
+        <p lang="vi">Cryo cài được từ Android 8 tới Android 17 (hỗ trợ chuẩn trang bộ nhớ 16 KB). Bật Shizuku bằng Gỡ lỗi không dây cần Android 11 trở lên; máy cũ hơn bật bằng máy tính. Bộ đệm game nên dùng trên Android 13 trở lên. Cryo tích hợp sẵn 10 ngôn ngữ (Tiếng Việt, Anh, Nga, Bồ Đào Nha Brazil, Tây Ban Nha Mỹ Latinh, Indonesia, Thổ Nhĩ Kỳ, Thái, Ả Rập và Ba Tư) và tự chọn theo ngôn ngữ máy.</p>
+        <p lang="en">Cryo installs on Android 8 through Android 17 (including 16 KB page size devices). Starting Shizuku with Wireless debugging needs Android 11 or newer; older phones start it from a computer. Game buffer is recommended on Android 13 and newer. Cryo ships with 10 built-in languages (English, Vietnamese, Russian, Brazilian Portuguese, Latin American Spanish, Indonesian, Turkish, Thai, Arabic and Persian) and follows your phone's language automatically.</p>
       </div>
     </details>
   </div>
@@ -871,9 +1048,9 @@
   </div>
 </footer>
 
-<script src="assets/polar.js?v=5902b4c3" defer></script>
+<script src="assets/polar.js?v=e293f86a" defer></script>
 <script src="assets/numerals.js?v=73d9e727" defer></script>
-<script src="assets/site.js?v=4e592714" defer></script>
-<script src="assets/fx.js?v=f11c5b17" defer></script>
+<script src="assets/site.js?v=88136b34" defer></script>
+<script src="assets/fx.js?v=974d04a5" defer></script>
 </body>
 </html>

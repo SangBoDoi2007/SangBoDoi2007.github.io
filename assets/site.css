@@ -185,14 +185,14 @@ html[lang="vi"] :not(html)[lang="en"], html[lang="en"] :not(html)[lang="vi"] { d
    của cú cuộn; cách này 15, như không có kính). Nhìn y hệt: nền, kính mờ và bóng cùng hiện trong 300 ms. */
 .top-bar::before {
   content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
-  background: color-mix(in oklab, var(--surface-c) 78%, transparent);
-  -webkit-backdrop-filter: blur(20px) saturate(1.3); backdrop-filter: blur(20px) saturate(1.3);
+  background: color-mix(in oklab, var(--surface-c) 82%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.25); backdrop-filter: blur(18px) saturate(1.25);
   box-shadow: 0 1px 0 color-mix(in oklab, var(--on-surface) 6%, transparent) inset, 0 12px 32px -18px rgba(0,0,0,.6);
-  opacity: 0; transition: opacity 300ms ease;
+  opacity: 0; visibility: hidden; transition: opacity 280ms ease, visibility 0s linear 280ms;
 }
 /* Cuộn xuống thì thanh trên co lại thành viên thuốc gọn hơn (lò xo bảng). */
 @media (min-width: 1100px) { .top.scrolled .top-bar { max-width: 1060px; } }
-.top.scrolled .top-bar::before { opacity: 1; }
+.top.scrolled .top-bar::before { opacity: 1; visibility: visible; transition: opacity 280ms ease, visibility 0s; }
 .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 650; font-size: 19px; letter-spacing: -.01em; font-variation-settings: 'ROND' 100; }
 .brand img { border-radius: 10px; }
 .top-nav { display: flex; gap: 4px; margin-left: 12px; }
@@ -222,10 +222,10 @@ html[lang="vi"] :not(html)[lang="en"], html[lang="en"] :not(html)[lang="vi"] { d
   gap: clamp(32px, 5vw, 80px); min-height: min(100svh, 980px); padding-top: 112px; padding-bottom: 72px;
 }
 .hero::before {
-  /* Ánh sáng sau điện thoại: cùng kiểu với thẻ "Không gian chơi game" trong app, màu primaryContainer. */
+  /* Ánh sáng sau điện thoại: radial-gradient đã tán mềm sẵn, không cần filter: blur(20px) tốn pass GPU. */
   content: ""; position: absolute; z-index: -1; right: 4%; top: 18%; width: min(760px, 70vw); aspect-ratio: 1;
-  background: radial-gradient(closest-side, color-mix(in oklab, var(--primary-c) 75%, transparent), transparent 72%);
-  filter: blur(20px); opacity: .9; pointer-events: none;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--primary-c) 68%, transparent), color-mix(in oklab, var(--primary-c) 24%, transparent) 46%, transparent 74%);
+  opacity: .9; pointer-events: none;
 }
 .hero-h {
   font-size: clamp(2.6rem, .6rem + 5vw, 5rem); line-height: 1.04; letter-spacing: -.04em; font-weight: 380;
@@ -382,9 +382,9 @@ html[lang="vi"] :not(html)[lang="en"], html[lang="en"] :not(html)[lang="vi"] { d
   opacity: 0; translate: 0 -50%; scale: .8; transition: opacity 900ms ease, scale 1200ms cubic-bezier(.2,0,0,1); }
 .chap[data-screen="freeze"], .chap[data-screen="rep"] { --tone: var(--tertiary-c); }
 .chap[data-screen="mon"] { --tone: var(--secondary-c); }
-.chap.chap-on::before { opacity: 1; scale: 1; animation: chapGlow 14s steps(18) 1.2s infinite alternate; }
-/* `translate` (-50%) áp SAU transform nên tổng dịch vẫn là (6%, -46%) như cũ. Nhịp bậc: xem hsGlow. */
-@keyframes chapGlow { 0% { transform: translate(0%, 0%) scale(1) rotate(0deg); } 12.5% { transform: translate(0.187%, 0.124%) scale(1.002) rotate(0.249deg); } 25% { transform: translate(0.775%, 0.517%) scale(1.01) rotate(1.033deg); } 37.5% { transform: translate(1.757%, 1.171%) scale(1.023) rotate(2.342deg); } 50% { transform: translate(3%, 2%) scale(1.04) rotate(4deg); } 62.5% { transform: translate(4.243%, 2.829%) scale(1.057) rotate(5.658deg); } 75% { transform: translate(5.225%, 3.483%) scale(1.07) rotate(6.967deg); } 87.5% { transform: translate(5.813%, 3.876%) scale(1.078) rotate(7.751deg); } 100% { transform: translate(6%, 4%) scale(1.08) rotate(8deg); } }
+.chap.chap-on::before { opacity: 1; scale: 1; animation: chapGlow 14s ease-in-out 1.2s infinite alternate; }
+/* `translate` (-50%) áp SAU transform; dùng ease-in-out 2 mốc (không steps) để chạy hẳn trên compositor, 0 style recalc. */
+@keyframes chapGlow { 0% { transform: translate3d(0%, 0%, 0) scale(1) rotate(0deg); } 100% { transform: translate3d(6%, 4%, 0) scale(1.08) rotate(8deg); } }
 /* Câu chuyện đã cuộn khuất (máy tính: chương cuối vẫn "đang sáng") → quầng thôi trôi. */
 .story.off-view .chap::before, .chap.off-view::before { animation-play-state: paused; }
 .cmk { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
@@ -715,8 +715,8 @@ html:not(.js) .slot .screen { display: flex; flex-direction: column; align-items
 @media (max-width: 1023px) { .comp-mon .toast { left: 50%; bottom: 18%; } }
 .mon-card { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; gap: .75em; padding: .75em; }
 .mon-ram { grid-row: span 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .9em; padding: 1em .6em; border-radius: 1.4em; background: var(--surface-high); position: relative; }
-.ring-box { position: relative; width: 86%; }
-.ring { display: block; width: 100%; overflow: visible; }
+.ring-box { position: relative; width: 86%; aspect-ratio: 1; }
+.ring, .ring-cv { display: block; width: 100%; height: 100%; overflow: visible; }
 .ring path { fill: none; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
 .ring-bg { stroke: var(--secondary-c); }
 .ring-fg { stroke: var(--primary); }
@@ -733,7 +733,7 @@ html:not(.js) .slot .screen { display: flex; flex-direction: column; align-items
 .mt-v b { font-size: 1.7em; font-weight: 400; letter-spacing: -.02em; }
 .mt-v small { font-size: .8em; margin-left: .15em; color: var(--on-surface-v); }
 .chart { position: relative; height: 3em; margin: .2em 0 0 1.8em; }
-.chart svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.chart svg, .chart .ch-cv { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; display: block; }
 .ch-line { fill: none; stroke: var(--primary); stroke-width: 1.6; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
 .ch-area { fill: color-mix(in oklab, var(--primary) 16%, transparent); stroke: none; }
 .ch-dot { position: absolute; right: -.3em; width: .6em; height: .6em; margin-top: -.3em; border-radius: 50%; background: var(--primary); box-shadow: 0 0 0 .2em color-mix(in oklab, var(--primary) 35%, transparent); }
@@ -1010,22 +1010,18 @@ html:not(.js) .sheet-body::after { opacity: 1; }
 .amb[data-amb="t"] { --amb1: var(--tertiary-c); --amb2: var(--primary-c); }
 .amb[data-amb="s"] { --amb1: var(--secondary-c); --amb2: var(--tertiary-c); }
 .amb { position: fixed; inset: 0; z-index: -2; pointer-events: none; overflow: hidden; }
-.amb i { position: absolute; width: 90vmax; height: 90vmax; border-radius: 50%; will-change: transform; }
-.amb i:nth-child(1) { left: -42vmax; top: -48vmax; background: radial-gradient(closest-side, color-mix(in oklab, var(--amb1) 62%, transparent), transparent); animation: ambA 34s steps(34) infinite alternate; }
-.amb i:nth-child(2) { right: -48vmax; top: 4vh; background: radial-gradient(closest-side, color-mix(in oklab, var(--amb2) 48%, transparent), transparent); animation: ambB 42s steps(42) infinite alternate; }
-.amb i:nth-child(3) { left: 4vw; bottom: -62vmax; background: radial-gradient(closest-side, color-mix(in oklab, var(--amb1) 34%, transparent), transparent); animation: ambC 50s steps(50) infinite alternate; }
-/* fx.js vẽ ba quầng vào canvas nhỏ (.amb.cv): tắt nền CSS + chuyển tiếp màu CSS (JS tự chuyển màu, đọc đích ngay). */
+.amb i { position: absolute; width: 90vmax; height: 90vmax; border-radius: 50%; }
+.amb i:nth-child(1) { left: -42vmax; top: -48vmax; background: radial-gradient(closest-side, color-mix(in oklab, var(--amb1) 62%, transparent), transparent); }
+.amb i:nth-child(2) { right: -48vmax; top: 4vh; background: radial-gradient(closest-side, color-mix(in oklab, var(--amb2) 48%, transparent), transparent); }
+.amb i:nth-child(3) { left: 4vw; bottom: -62vmax; background: radial-gradient(closest-side, color-mix(in oklab, var(--amb1) 34%, transparent), transparent); }
+/* fx.js vẽ ba quầng vào canvas nhỏ (.amb.cv) và chuyển tông mượt trong Oklab theo từng mục; bỏ trôi vô hạn 34–50s
+   (không nhìn thấy bằng mắt thường nhưng trước đây gọi StyleRecalc 165 Hz trên toàn bộ mọi mục của trang). */
 .amb.cv { transition: none; }
 .amb.cv i { background: none; }
 .amb-cv { display: block; width: 100%; height: 100%; }
-/* Nhịp bậc: xem hsGlow. Ba quầng bước ĐÚNG 100 ms (10 đoạn × thời lượng/10 s bậc) và cùng bắt đầu → cùng đổi trong một
-   khung: GPU thức 10 lần/giây chứ không 30 (lệch pha nhau). Đổi thời lượng thì giữ số bậc = thời lượng ÷ 0,1 s ÷ 10. */
-@keyframes ambA { 0% { transform: translate(0vw, 0vh) scale(1); } 10% { transform: translate(0.355vw, 0.276vh) scale(1.002); } 20% { transform: translate(1.47vw, 1.143vh) scale(1.01); } 30% { transform: translate(3.373vw, 2.624vh) scale(1.022); } 40% { transform: translate(5.974vw, 4.646vh) scale(1.04); } 50% { transform: translate(9vw, 7vh) scale(1.06); } 60% { transform: translate(12.026vw, 9.354vh) scale(1.08); } 70% { transform: translate(14.627vw, 11.376vh) scale(1.098); } 80% { transform: translate(16.53vw, 12.857vh) scale(1.11); } 90% { transform: translate(17.645vw, 13.724vh) scale(1.118); } 100% { transform: translate(18vw, 14vh) scale(1.12); } }
-@keyframes ambB { 0% { transform: translate(0vw, 0vh) scale(1); } 10% { transform: translate(-0.316vw, 0.394vh) scale(0.998); } 20% { transform: translate(-1.307vw, 1.633vh) scale(0.992); } 30% { transform: translate(-2.998vw, 3.748vh) scale(0.981); } 40% { transform: translate(-5.31vw, 6.638vh) scale(0.967); } 50% { transform: translate(-8vw, 10vh) scale(0.95); } 60% { transform: translate(-10.69vw, 13.362vh) scale(0.933); } 70% { transform: translate(-13.002vw, 16.252vh) scale(0.919); } 80% { transform: translate(-14.693vw, 18.367vh) scale(0.908); } 90% { transform: translate(-15.684vw, 19.606vh) scale(0.902); } 100% { transform: translate(-16vw, 20vh) scale(0.9); } }
-@keyframes ambC { 0% { transform: translate(0vw, 0vh) scale(1); } 10% { transform: translate(0.434vw, -0.237vh) scale(1.002); } 20% { transform: translate(1.797vw, -0.98vh) scale(1.007); } 30% { transform: translate(4.123vw, -2.249vh) scale(1.015); } 40% { transform: translate(7.301vw, -3.983vh) scale(1.027); } 50% { transform: translate(11vw, -6vh) scale(1.04); } 60% { transform: translate(14.699vw, -8.017vh) scale(1.053); } 70% { transform: translate(17.877vw, -9.751vh) scale(1.065); } 80% { transform: translate(20.203vw, -11.02vh) scale(1.073); } 90% { transform: translate(21.566vw, -11.763vh) scale(1.078); } 100% { transform: translate(22vw, -12vh) scale(1.08); } }
 .amb::after {
-  content: ""; position: absolute; inset: 0; opacity: .07;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .7 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  content: ""; position: absolute; inset: 0; opacity: .04;
+  background-image: var(--amb-noise, none); background-size: 64px 64px;
 }
 /* Lưới dựng chữ mờ sau tiêu đề mở đầu (như bản vẽ dựng font), tan dần ra mép. */
 .hero::after {
@@ -1038,11 +1034,11 @@ html:not(.js) .sheet-body::after { opacity: 1; }
 /* ---------- Khối 3D (vẽ bằng canvas theo màu chủ đề) ---------- */
 .orbs { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 .orb { position: absolute; width: var(--s, 240px); aspect-ratio: 1; will-change: transform; }
-.orb canvas { display: block; width: 100%; height: 100%; animation: orbFloat 10s steps(25) infinite alternate; }
-.orb.far canvas { filter: blur(5px); opacity: .7; }
+.orb canvas { display: block; width: 100%; height: 100%; animation: orbFloat 10s ease-in-out infinite alternate; }
+.orb.far canvas { opacity: .55; }
 .orb:nth-child(2n) canvas { animation-duration: 13s; animation-direction: alternate-reverse; }
-/* Nhịp bậc ~20 lần/giây (13 s: ~15): xem hsGlow. */
-@keyframes orbFloat { 0% { transform: translateY(-3%) rotate(-3deg); } 12.5% { transform: translateY(-2.813%) rotate(-2.813deg); } 25% { transform: translateY(-2.225%) rotate(-2.225deg); } 37.5% { transform: translateY(-1.243%) rotate(-1.243deg); } 50% { transform: translateY(0%) rotate(0deg); } 62.5% { transform: translateY(1.243%) rotate(1.243deg); } 75% { transform: translateY(2.225%) rotate(2.225deg); } 87.5% { transform: translateY(2.813%) rotate(2.813deg); } 100% { transform: translateY(3%) rotate(3deg); } }
+@keyframes orbFloat { from { transform: translate3d(0, -3%, 0) rotate(-3deg); } to { transform: translate3d(0, 3%, 0) rotate(3deg); } }
+@media (hover: none), (max-width: 960px) { .orb canvas, .chap.chap-on::before { animation: none; } }
 .o1 { --s: min(460px, 36vw); right: -7%; top: 3%; }
 .o2 { --s: min(380px, 30vw); left: -12%; bottom: -16%; }
 .o3 { --s: 140px; left: 43%; top: 11%; }
@@ -1111,16 +1107,23 @@ html:not(.js) .sheet-body::after { opacity: 1; }
    Danh sách tiêu đề vừa phải khớp SWELL_H trong fx.js (tách ở lần chạm đầu, nên luật phải có sẵn từ trước). */
 .tfx .hero-h, .tfx .h2, .tfx .fx-h, .tfx .chap .h3, .tfx .step h3, .tfx .plan:not(.plan-pro) h3, .tfx .privacy h3, .tfx .cm-h { touch-action: pan-y pinch-zoom; }
 
-/* ---------- Câu chuyện: chương đang xem sáng lên, ánh sau sân khấu đổi tông ---------- */
-/* Biến tông nằm trên chính ::before (không kế thừa): sân khấu chứa cả năm màn, đổi biến ở .stage sẽ tính lại cả cây. */
-@property --tone { syntax: '<color>'; inherits: false; initial-value: #354479; }
-.stage::before {
+/* ---------- Câu chuyện: chương đang xem sáng lên, ánh sau sân khấu đổi tông bằng mờ chéo opacity (0 repaint) ---------- */
+.stage::before, .stage::after {
   content: ""; position: absolute; inset: -14% -20%; z-index: -1; pointer-events: none;
-  --tone: var(--primary-c); transition: --tone 900ms ease;
-  background: radial-gradient(closest-side, color-mix(in oklab, var(--tone) 70%, transparent), transparent 78%);
+  transition: opacity 750ms ease;
 }
-.stage[data-tone="freeze"]::before, .stage[data-tone="rep"]::before { --tone: var(--tertiary-c); }
-.stage[data-tone="mon"]::before { --tone: var(--secondary-c); }
+.stage::before {
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--primary-c) 68%, transparent), transparent 76%);
+  opacity: 1;
+}
+.stage::after {
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--tertiary-c) 68%, transparent), transparent 76%);
+  opacity: 0;
+}
+.stage[data-tone="freeze"]::before, .stage[data-tone="rep"]::before { opacity: .15; }
+.stage[data-tone="freeze"]::after, .stage[data-tone="rep"]::after { opacity: 1; }
+.stage[data-tone="mon"]::before { opacity: .65; }
+.stage[data-tone="mon"]::after { opacity: .35; }
 @media (min-width: 1024px) {
   .js .chap-in { opacity: .42; transition: opacity 600ms ease, transform var(--t-spatial) var(--ease-spatial); }
   .js .chap.chap-on .chap-in { opacity: 1; }
@@ -1252,26 +1255,248 @@ html.cur-on, html.cur-on * { cursor: none !important; }
 .plan-pro h3 { font-size: clamp(28px, 1.4rem + 1vw, 36px); background: linear-gradient(100deg, var(--on-primary-c), var(--primary) 60%, var(--tertiary)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .plan-pro .perks li { color: var(--on-primary-c); }
 .plan-pro .perks .ms { border-radius: 50%; background: color-mix(in oklab, var(--primary) 24%, transparent); color: var(--primary); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--primary) 35%, transparent); }
-/* Cực quang xoay chậm phía sau (chỉ transform → compositor; dừng khi thẻ khuất) + đốm sáng theo con trỏ + khối 3D. */
+/* Cực quang tĩnh hai đốm radial mềm (không xoay vô hạn — cắt 111 layouts/s + ~500 ms/s CPU trên di động). */
 .pro-aura {
-  position: absolute; z-index: -2; inset: -70%; pointer-events: none; opacity: .5;
-  animation: proSpin 20s linear infinite; animation-play-state: paused;
+  position: absolute; z-index: -2; inset: -15%; pointer-events: none; opacity: .55;
+  background:
+    radial-gradient(50% 50% at 24% 24%, color-mix(in oklab, var(--primary) 54%, transparent), transparent 72%),
+    radial-gradient(52% 52% at 78% 76%, color-mix(in oklab, var(--tertiary) 50%, transparent), transparent 72%);
 }
-/* Làm mờ ở lớp con đứng yên (#303, như quầng thẻ hub cũ trước #311): xoay cả khối không đổi kết quả làm mờ, nên mờ 46px được vẽ một
-   lần thay vì GPU làm lại trên cả vùng cực quang mỗi khung trong lúc nó xoay. */
-.pro-aura::before {
-  content: ""; position: absolute; inset: 0; filter: blur(46px);
-  background: conic-gradient(from 0deg, var(--primary), transparent 22%, var(--tertiary) 40%, transparent 58%, var(--primary-c) 75%, var(--primary));
-}
-.plan-pro.live .pro-aura { animation-play-state: running; }
-@keyframes proSpin { to { transform: rotate(1turn); } }
 .pro-shine { position: absolute; z-index: -1; inset: 0; pointer-events: none; opacity: 0; transition: opacity 400ms ease; background: radial-gradient(360px circle at var(--mx, 70%) var(--my, 20%), rgba(255,255,255,.16), transparent 62%); }
 @media (hover: hover) { .plan-pro:hover .pro-shine { opacity: 1; } }
-.plan-pro .pro-badge { top: 20px; right: 20px; }
-/* Khối 3D chỉ ló ở góc dưới phải; danh sách chừa lề phải để chữ không nằm đè lên khối. */
+.plan-pro .pro-badge { width: 66px; height: 66px; top: 18px; right: 18px; }
+/* Khối 3D chỉ ló ở góc dưới phải; chừa không gian gọn gàng. */
 .o8 { --s: 170px; right: -64px; bottom: -84px; opacity: .8; }
-.plan-pro .perks { padding-right: 64px; }
-@media (max-width: 760px) { .o8 { --s: 140px; right: -60px; bottom: -76px; } .plan-pro .perks { padding-right: 36px; } }
+.plan-pro .perks { padding-right: 0; }
+
+/* ---------- Miễn phí & PRO nâng cấp (v1.0.80: giữ dáng thẻ gốc + bộ chọn Tuần / Tháng / Vĩnh viễn) ---------- */
+.plan-free { display: flex; flex-direction: column; }
+.plan-free .perks { margin-bottom: 24px; }
+.free-note {
+  margin-top: auto; padding-top: 20px; display: flex; align-items: flex-start; gap: 10px;
+  font-size: 14px; line-height: 1.5; color: var(--on-surface-v);
+  border-top: 1px solid color-mix(in oklab, var(--outline-v) 65%, transparent);
+}
+.free-note .ms { font-size: 20px; color: var(--primary); flex: none; margin-top: 1px; }
+
+.pm-plans { display: grid; gap: 10px; margin-top: 26px; }
+.pm-opt {
+  display: grid; grid-template-columns: 20px 1fr auto; align-items: center; gap: 12px; width: 100%;
+  padding: 12px 14px; border-radius: 18px; border: 1.5px solid color-mix(in oklab, var(--on-primary-c) 16%, transparent);
+  background: color-mix(in oklab, var(--surface) 44%, transparent); color: var(--on-surface); text-align: left; cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease, transform var(--t-quick) var(--ease-spatial);
+  -webkit-tap-highlight-color: transparent;
+}
+.pm-opt:active { transform: scale(.985); }
+.pm-opt[aria-checked="true"] {
+  background: color-mix(in oklab, var(--surface) 88%, var(--primary-c));
+  border-color: var(--primary);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--primary) 50%, transparent);
+}
+.pm-rad {
+  width: 18px; height: 18px; border-radius: 50%;
+  border: 2px solid color-mix(in oklab, var(--on-surface-v) 65%, transparent);
+  transition: border-width 180ms ease, border-color 180ms ease;
+}
+.pm-opt[aria-checked="true"] .pm-rad { border-width: 5.5px; border-color: var(--primary); }
+.pm-tx { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.pm-tx b { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 15px; font-weight: 600; color: var(--on-surface); }
+.pm-tx small { font-size: 12.5px; color: var(--on-surface-v); line-height: 1.35; }
+.pm-badge {
+  font-style: normal; font-size: 11px; font-weight: 650; padding: 2px 7px; border-radius: 8px;
+  background: var(--primary); color: var(--on-primary);
+}
+.pm-badge-alt { background: var(--secondary-c); color: var(--on-secondary-c); }
+.pm-opt[aria-checked="true"] .pm-badge-alt { background: var(--primary); color: var(--on-primary); }
+.pm-pr { display: flex; flex-direction: column; align-items: flex-end; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pm-pr b { font-size: 15.5px; font-weight: 700; color: var(--on-surface); }
+.pm-opt[aria-checked="true"] .pm-pr b { color: var(--primary); }
+.pm-pr small { font-size: 11.5px; color: var(--on-surface-v); }
+
+.pm-perks { margin-top: 16px; gap: 11px; }
+.plan-pro[data-plan="lifetime"] .pm-p3-sub { display: none; }
+.plan-pro:not([data-plan="lifetime"]) .pm-p3-life { display: none; }
+.pm-disc {
+  margin-top: 14px; font-size: 12.5px; line-height: 1.5;
+  color: color-mix(in oklab, var(--on-primary-c) 82%, transparent); max-width: none !important;
+}
+
+/* ---------- Giao diện Hướng dẫn & Thiết lập riêng từng game (#guide) ---------- */
+.guide-sec { padding-top: clamp(72px, 10vw, 140px); padding-bottom: clamp(48px, 6vw, 88px); }
+.guide-intro { max-width: 48em; margin-bottom: clamp(32px, 5vw, 56px); }
+.guide-intro .h2 { margin-bottom: 18px; }
+.guide-grid { display: grid; grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr); gap: clamp(28px, 4vw, 56px); align-items: start; }
+.guide-col { display: flex; flex-direction: column; gap: 18px; }
+.guide-col-head { display: flex; flex-direction: column; gap: 6px; }
+.guide-col-head p, .fg-intro { font-size: 15px; color: var(--on-surface-v); line-height: 1.5; }
+.gd-eyebrow {
+  display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700;
+  letter-spacing: .12em; color: var(--primary); text-transform: uppercase;
+}
+.gd-eyebrow .ms { font-size: 16px; }
+.gd-caption { font-size: 13px; color: var(--on-surface-v); line-height: 1.45; }
+
+/* Mô phỏng màn OnboardingScreen.kt */
+.onb-phone { width: min(350px, 100%); margin-inline: auto; }
+.onb-scr {
+  display: flex; flex-direction: column; position: relative; transition: background-color 260ms ease, color 260ms ease;
+  --ob-acc: var(--primary); --ob-bg: var(--surface); --ob-ink: var(--on-surface); --ob-sub: var(--on-surface-v);
+  --ob-surf: var(--surface-high); --ob-line: var(--outline-v);
+  background: var(--ob-bg); color: var(--ob-ink);
+}
+.onb-phone[data-mode="light"] .onb-scr {
+  --ob-bg: #f7f8fc; --ob-ink: #161822; --ob-sub: #4c5163; --ob-surf: #e8ebf5; --ob-line: #cfd4e4;
+}
+.onb-phone[data-accent="green"] .onb-scr { --ob-acc: #10b981; }
+.onb-phone[data-accent="cyan"] .onb-scr { --ob-acc: #06b6d4; }
+.onb-phone[data-accent="amber"] .onb-scr { --ob-acc: #f59e0b; }
+.onb-phone[data-accent="purple"] .onb-scr { --ob-acc: #a855f7; }
+.onb-phone[data-accent="secondary"] .onb-scr { --ob-acc: var(--tertiary); }
+.onb-phone[data-mode="light"] .sb { color: var(--ob-ink); }
+
+.onb-aurora {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(90% 60% at 10% 6%, color-mix(in oklab, var(--ob-acc) 26%, transparent), transparent 72%),
+    radial-gradient(90% 60% at 92% 94%, color-mix(in oklab, var(--ob-acc) 20%, transparent), transparent 72%);
+  transition: opacity 300ms ease;
+}
+.onb-top { position: relative; display: flex; align-items: center; justify-content: space-between; padding: .75em 1.25em .4em; }
+.onb-chip {
+  font-size: .78em; font-weight: 700; letter-spacing: .08em; padding: .35em .8em; border-radius: .7em;
+  background: color-mix(in oklab, var(--ob-acc) 16%, transparent);
+  color: var(--ob-acc); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ob-acc) 36%, transparent);
+  font-variant-numeric: tabular-nums;
+}
+.onb-top-act { display: flex; align-items: center; gap: .45em; }
+.onb-theme {
+  width: 2.3em; height: 2.3em; border-radius: 50%; border: 0; display: grid; place-items: center; cursor: pointer;
+  background: var(--ob-surf); color: var(--ob-acc); box-shadow: inset 0 0 0 1px var(--ob-line);
+}
+.onb-theme .ms { font-size: 1.15em; }
+.onb-skip { border: 0; background: none; color: var(--ob-sub); font-size: .88em; font-weight: 600; padding: .35em .55em; cursor: pointer; border-radius: 99px; }
+
+.onb-stage { position: relative; flex: 1; display: grid; grid-template-columns: 1fr auto; align-items: start; padding: 1.15em .7em .5em 1.35em; gap: .6em; min-height: 0; }
+.onb-body { display: flex; flex-direction: column; gap: .55em; min-width: 0; }
+.onb-ic-wrap {
+  width: 3.6em; height: 3.6em; border-radius: 1.2em; display: grid; place-items: center;
+  background: color-mix(in oklab, var(--ob-acc) 18%, var(--ob-surf));
+  color: var(--ob-acc); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ob-acc) 32%, transparent);
+}
+.onb-ic-wrap .ms { font-size: 1.85em; font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24; }
+.onb-h { font-size: 1.34em; line-height: 1.16; font-weight: 650; letter-spacing: -.02em; color: var(--ob-ink); }
+.onb-sub { font-size: .84em; line-height: 1.38; color: var(--ob-acc); font-weight: 560; }
+.onb-list { list-style: none; padding: 0; margin: .15em 0 0; display: flex; flex-direction: column; gap: .42em; }
+.onb-list li { position: relative; padding-left: .95em; font-size: .82em; line-height: 1.4; color: var(--ob-sub); }
+.onb-list li::before { content: ""; position: absolute; left: 0; top: .52em; width: .34em; height: .34em; border-radius: 50%; background: var(--ob-acc); }
+.onb-note {
+  margin-top: .25em; padding: .55em .75em; border-radius: .9em; font-size: .75em; line-height: 1.38;
+  background: color-mix(in oklab, var(--ob-acc) 14%, var(--ob-surf)); color: var(--ob-ink);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ob-acc) 26%, transparent);
+}
+.onb-note[data-kind="warn"] {
+  background: color-mix(in oklab, #f59e0b 14%, var(--ob-surf));
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, #f59e0b 32%, transparent);
+}
+
+.onb-rail { display: flex; flex-direction: column; gap: .45em; padding: .35em .2em; }
+.onb-rail button {
+  width: .42em; height: .42em; padding: 0; border: 0; border-radius: 99px; cursor: pointer;
+  background: color-mix(in oklab, var(--ob-sub) 35%, transparent);
+  transition: height 220ms var(--ease-spatial), background-color 220ms ease;
+}
+.onb-rail button[aria-selected="true"] { height: 1.55em; background: var(--ob-acc); }
+
+.onb-foot { position: relative; display: flex; align-items: center; justify-content: space-between; padding: .55em 1.25em 1.15em; }
+.onb-back {
+  width: 2.9em; height: 2.9em; border-radius: 50%; border: 0; display: grid; place-items: center; cursor: pointer;
+  background: var(--ob-surf); color: var(--ob-sub); box-shadow: inset 0 0 0 1px var(--ob-line);
+  transition: opacity 200ms ease;
+}
+.onb-back:disabled { opacity: 0; pointer-events: none; }
+.onb-cta {
+  display: inline-flex; align-items: center; gap: .45em; min-height: 3.1em; padding: 0 1.35em; border: 0; border-radius: 1.05em;
+  background: var(--ob-acc); color: #0c1220; font-size: .92em; font-weight: 700; cursor: pointer;
+  transition: background-color 240ms ease, transform 140ms ease;
+}
+.onb-cta:active { transform: scale(.96); }
+.onb-cta .ms { font-size: 1.25em; }
+
+/* Bảng hướng dẫn từng tính năng (FeatureGuideDialog.kt) */
+.guide-stack { gap: 20px; }
+.fg-panel, .gp-card {
+  padding: clamp(20px, 2.5vw, 28px); border-radius: 28px; background: var(--surface-c);
+  box-shadow: inset 0 0 0 1px var(--outline-v); contain: layout style paint;
+}
+.fg-top { margin-bottom: 14px; }
+.fg-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.fg-tabs button {
+  border: 0; padding: 8px 14px; border-radius: 999px; font-size: 13.5px; font-weight: 560; cursor: pointer;
+  background: var(--surface-high); color: var(--on-surface-v);
+  transition: background-color 180ms ease, color 180ms ease;
+}
+.fg-tabs button[aria-selected="true"] { background: var(--primary); color: var(--on-primary); }
+.fg-card { padding: 18px; border-radius: 22px; background: var(--surface-low); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--outline-v) 70%, transparent); }
+.fg-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.fg-ic { width: 42px; height: 42px; border-radius: 14px; display: grid; place-items: center; background: var(--primary-c); color: var(--primary); flex: none; }
+.fg-ic .ms { font-size: 22px; }
+.fg-badge { display: block; font-size: 10.5px; font-weight: 700; letter-spacing: .08em; color: var(--primary); }
+.fg-title { display: block; font-size: 18px; font-weight: 600; line-height: 1.25; }
+.fg-tag { font-size: 14px; color: var(--on-surface-v); line-height: 1.48; margin-bottom: 12px; }
+.fg-blocks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.fg-blk { padding: 12px 14px; border-radius: 16px; background: var(--surface-high); display: flex; flex-direction: column; gap: 6px; }
+.fg-blk-h { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; letter-spacing: .06em; color: var(--fg-c, var(--primary)); }
+.fg-blk-h .ms { font-size: 15px; }
+.fg-blk[data-tone="good"] { --fg-c: var(--primary); }
+.fg-blk[data-tone="limit"] { --fg-c: var(--on-surface-v); }
+.fg-blk[data-tone="how"] { --fg-c: var(--tertiary); }
+.fg-blk[data-tone="warn"] { --fg-c: #f59e0b; }
+.fg-blk ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 4px; }
+.fg-blk li { font-size: 13px; line-height: 1.42; color: var(--on-surface); padding-left: 11px; position: relative; }
+.fg-blk li::before { content: ""; position: absolute; left: 0; top: .56em; width: 4px; height: 4px; border-radius: 50%; background: var(--fg-c, var(--primary)); }
+
+/* Thiết lập riêng cho từng game (GameProfileDialog.kt v1.0.80) */
+.gp-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; flex-wrap: wrap; }
+.gp-head img { width: 40px; height: 40px; border-radius: 12px; }
+.gp-head b { display: block; font-size: 17px; font-weight: 600; }
+.gp-pill {
+  margin-left: auto; font-size: 12px; font-weight: 600; padding: 5px 11px; border-radius: 999px;
+  background: var(--surface-high); color: var(--on-surface-v);
+}
+.gp-pill.custom { background: var(--primary-c); color: var(--on-primary-c); }
+.gp-sub { font-size: 13.5px; color: var(--on-surface-v); line-height: 1.48; margin-bottom: 14px; }
+.gp-group { display: flex; flex-direction: column; gap: 7px; margin-bottom: 12px; }
+.gp-lbl { font-size: 12.5px; font-weight: 600; color: var(--on-surface-v); }
+.gp-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.gp-chips button {
+  border: 0; padding: 6px 12px; border-radius: 12px; font-size: 12.5px; font-weight: 560; cursor: pointer;
+  background: var(--surface-high); color: var(--on-surface-v);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--outline-v) 65%, transparent);
+  transition: background-color 160ms ease, color 160ms ease;
+}
+.gp-chips button[aria-checked="true"] {
+  background: var(--primary-c); color: var(--on-primary-c);
+  box-shadow: inset 0 0 0 1.5px var(--primary);
+}
+.gp-foot { margin-top: 6px; font-size: 13px; color: var(--primary); font-weight: 560; }
+
+@media (max-width: 960px) {
+  .guide-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .fg-blocks { grid-template-columns: 1fr; }
+}
+
+/* ---------- Tối ưu hiệu năng hiển thị: content-visibility + containment cho khối dưới màn đầu ---------- */
+.a-card, .ledger { contain: layout style paint; }
+.guide-sec, .undo-zone, .shz, .price, .faq, .community, .end, .fin, .foot {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 700px;
+}
+.end, .fin, .foot { contain-intrinsic-size: auto none auto 340px; }
+@supports not (content-visibility: auto) {
+  .guide-sec, .undo-zone, .shz, .price, .faq, .community, .end, .fin, .foot { contain: layout style paint; }
+}
 
 /* ---------- Cộng đồng Discord ---------- */
 .community { padding-top: clamp(40px, 6vw, 80px); }
@@ -1315,6 +1540,12 @@ html.cur-on, html.cur-on * { cursor: none !important; }
 @keyframes vtReveal { from { clip-path: circle(0 at var(--vt-x, 50%) var(--vt-y, 50%)); } to { clip-path: circle(var(--vt-r, 150vmax) at var(--vt-x, 50%) var(--vt-y, 50%)); } }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition-duration: 1ms !important; animation-duration: 1ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
-  .amb i, .orb canvas, .kin-loop { animation: none; }
+  html { scroll-behavior: auto; }
+  .amb i, .orb canvas, .kin-loop, .kin-track, .orb, .pro-aura, .chap::before, .undo-zone, .cm-shape .ms, .pl-log.busy .pl-dot {
+    animation: none !important;
+  }
+  .btn, .seg button, .a-sw i, .a-ic, .sheet, .fit.fit-anim, .hero-phone, .hero .orb, .hero .orb canvas, .onb-rail button, .pm-opt {
+    transition-property: color, background-color, border-color, opacity;
+    transition-duration: 120ms;
+  }
 }

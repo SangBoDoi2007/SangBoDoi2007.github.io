@@ -174,14 +174,30 @@
     }
   }
 
+  const SNOW_FLAKES = Array.from({ length: 60 }, (_, i) => [
+    fract(i * 0.6180339),
+    fract(i * 0.7548776),
+    fract(i * 0.5698403),
+  ]);
+  const SNOW_BUCKETS = [
+    ['rgba(255,255,255,0.62)', SNOW_FLAKES.filter((f) => f[2] < 0.34)],
+    ['rgba(255,255,255,0.78)', SNOW_FLAKES.filter((f) => f[2] >= 0.34 && f[2] < 0.68)],
+    ['rgba(255,255,255,0.92)', SNOW_FLAKES.filter((f) => f[2] >= 0.68)],
+  ];
   function snow(w, h, tile, scroll, t) {
     const unit = h / 1440;
-    for (let i = 0; i < 70; i++) {
-      const a = fract(i * 0.6180339), b = fract(i * 0.7548776), depth = fract(i * 0.5698403);
-      const x = mod(a * w - scroll * tile * (0.15 + 0.35 * depth) + 30 * unit * Math.sin(t * 0.9 + i), w);
-      const y = mod(b * h + t * (60 + 90 * depth) * unit, h);
-      c.fillStyle = 'rgba(255,255,255,' + (((150 + 90 * depth) | 0) / 255).toFixed(3) + ')';
-      c.beginPath(); c.arc(x, y, (3 + 6 * depth) * unit, 0, Math.PI * 2); c.fill();
+    for (let b = 0; b < SNOW_BUCKETS.length; b++) {
+      const [col, list] = SNOW_BUCKETS[b];
+      c.fillStyle = col;
+      c.beginPath();
+      for (let i = 0; i < list.length; i++) {
+        const f = list[i], depth = f[2], r = (3 + 6 * depth) * unit;
+        const x = mod(f[0] * w - scroll * tile * (0.15 + 0.35 * depth) + 30 * unit * Math.sin(t * 0.9 + i), w);
+        const y = mod(f[1] * h + t * (60 + 90 * depth) * unit, h);
+        c.moveTo(x + r, y);
+        c.arc(x, y, r, 0, Math.PI * 2);
+      }
+      c.fill();
     }
   }
 

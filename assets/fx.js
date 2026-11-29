@@ -316,32 +316,31 @@
       if (t !== L.tx) { L.tx = t; L.c.style.transform = t ? 'translateX(' + t + 'px)' : ''; }
     });
   }
-  /* Chữ "nở" lần lượt: từ bay lên, chữ cái từ hẹp-mảnh sang dáng gốc. Nở thì về bố cục dòng thường (bề rộng đổi nhiều). */
+  /* Chữ "nở" lần lượt trên compositor (y + scale + opacity): KHÔNG đổi fontVariationSettings hàng loạt lúc tải/cuộn
+     (bản cũ ép dựng >100 bản phông + 2,4 s Layout trên di động lúc mở trang). Giữ nguyên phông trộn cực đoan x-c/x-t/x-w
+     và hiệu ứng phình chữ theo chuột trên máy tính. */
   function bloom(k, kit, delay, gap, done) {
     if (reduced) return;
     unpin(k);
     k.busy++;
-    kit.forEach((L) => L.a.set(0));
-    k.words.forEach((w) => put(w, { y: 28, o: 0 }));
+    k.words.forEach((w) => put(w, { y: 24, s: 0.96, o: 0 }));
     let i = 0;
-    k.words.forEach((w) => {
-      const t0 = delay + i * gap;
-      setTimeout(() => go(w, { y: 0, o: 1 }, SPEC.stage, SPEC.fade), t0);
-      w.querySelectorAll('.kc').forEach(() => { const L = kit[i]; setTimeout(() => L.a.to(1, SPEC.m3SlowSpatial), delay + i * gap); i++; });
+    k.words.forEach((w, wi) => {
+      const t0 = delay + wi * Math.max(40, gap * 2);
+      setTimeout(() => go(w, { y: 0, s: 1, o: 1 }, SPEC.stage, SPEC.fade), t0);
+      i += w.querySelectorAll('.kc').length;
     });
+    const totalT = delay + k.words.length * Math.max(40, gap * 2) + 520;
     setTimeout(() => {
       k.busy--; k.bloomed = true;
       if (!k.busy && relockPending) { relockPending = false; relock(); }
       if (done) done();
-      prePinSoon(k);
-    }, delay + i * gap + 900);
-    /* Xong thì bỏ transform của từng từ: transform 3D giữ lại biến mỗi từ thành một lớp compositor, làm mọi khung sau
-       đó tốn thêm công xếp lớp. */
+    }, totalT);
     setTimeout(function clear() {
       const m = k.words.map((w) => M.mo(w));
       if (m.some((x) => x.moving || Math.abs(x.y.x) > 0.3 || x.o.x < 0.995)) { setTimeout(clear, 400); return; }
       k.words.forEach((w) => { w.style.transform = ''; w.style.opacity = ''; });
-    }, delay + i * gap + 1600);
+    }, totalT + 700);
   }
 
   /* Phình theo khoảng cách tới con trỏ (chỉ chuột). Toạ độ chữ cái đo lúc đứng yên, tính theo khung của nhóm. */
@@ -432,18 +431,12 @@
   d.addEventListener('cryo:intro', () => {
     $$('.hero-h .hl').forEach((el) => {
       const k = split(el), kit = letterKit(k, HERO);
-      k.kern = true;
+      k.kern = fine;
       heroKs.push({ k, kit, s: swell(k, kit, HERO) });
     });
-    let delay = 80;
-    heroKs.forEach(({ k, kit }) => { if (lock(k)) { bloom(k, kit, delay, 26); delay += k.letters.length * 26 * 0.6; } });
-    if (!reduced) io([$('.hero')], { threshold: 0.2 }, (el, on) => {
-      breathOn = on;
-      if (on && !breathT) {
-        breathT = setTimeout(breathe, 2600);
-        /* Đo sẵn ô chữ (pin: ~11 lần bố cục với trục khác nhau) lúc rảnh, không dồn vào đúng khung chữ bắt đầu thở. */
-        if (M.idleEach && !prePinT) prePinT = setTimeout(() => { prePinT = 0; M.idleEach(heroKs, (x) => { if (!x.k.busy && !x.k.slot && breathOn) pin(x.k, HERO); }, 1); }, 1500);
-      }
+    let delay = 60;
+    heroKs.forEach(({ k, kit }) => {
+      if (fine ? lock(k) : shown(k.vis)) { bloom(k, kit, delay, 22); delay += k.words.length * 44; }
     });
   });
 
@@ -455,7 +448,7 @@
   const headKs = [];
   const reveal = (h) => headKs.filter((x) => x.h === h && !x.done).forEach((x) => {
     x.done = true;
-    if (lock(x.k)) bloom(x.k, x.kit, 0, 18); else x.k.words.forEach((w) => put(w, { o: 1 }));
+    if (fine ? lock(x.k) : shown(x.k.vis)) bloom(x.k, x.kit, 0, 18); else x.k.words.forEach((w) => put(w, { o: 1 }));
   });
   const prepHead = (h) => {
     if (h.cryoSplit) return;
@@ -463,8 +456,8 @@
     const parts = $$('[lang]', h);
     (parts.length ? parts : [h]).forEach((p) => {
       const k = split(p), kit = letterKit(k, H2);
-      k.kern = true;
-      kern(k);
+      k.kern = fine;
+      if (fine) kern(k);
       headKs.push({ h, k, kit, done: false });
       swell(k, kit, H2);
       if (shown(k.vis)) k.words.forEach((w) => put(w, { o: 0 }));
@@ -596,10 +589,8 @@
       io([finEl], { threshold: 0.4 }, (el, on, o) => {
         if (!on) return;
         if (o) o.unobserve(el);
-        /* Điện thoại: không có con trỏ để rê → nở xong thì tự phình một nhịp (trên ô chữ cố định, không xô dòng). */
-        bloom(k, kit, 0, 90, () => {
+        bloom(k, kit, 0, 70, () => {
           fitFin();
-          if (!fine && pin(k, FIN)) kit.forEach((L, i) => setTimeout(() => { L.u.to(0.55, SPEC.m3SlowSpatial); }, i * 110));
         });
       });
     }
@@ -1099,17 +1090,17 @@
     /* Mặt: sáng (a) → màu thứ hai (b) → ngả về tông sâu ở góc khuất. Thân: từ tông sâu tới gần đen. */
     ob.col = { a, m: mixA(a, b, 0.55), b: mixA(b, deep, 0.38), s1: mixA(b, deep, 0.62), s2: mixA(deep, BLACK, 0.6) };
   }
-  /* Khối "đất sét": thân đùn chéo xuống phải đậm dần, mặt trên chuyển màu chéo, bóng trong dưới-phải + ánh trong trên-trái. */
+  /* Khối "đất sét" tối ưu: 8 lớp đùn + bóng radial gradient thay cho 35 lớp + 3 shadowBlur 75px (cắt ~10x chi phí vẽ). */
   function render(ob) {
     const cv = ob.cv, W = cv.clientWidth, Hh = cv.clientHeight;
     if (!W || !Hh) return;
     if (!ob.col) colors(ob);
-    const dpr = Math.min(1.5, devicePixelRatio || 1), pw = Math.round(W * dpr), ph = Math.round(Hh * dpr);
+    const dpr = Math.min(1.25, devicePixelRatio || 1), pw = Math.round(W * dpr), ph = Math.round(Hh * dpr);
     if (cv.width !== pw || cv.height !== ph) { cv.width = pw; cv.height = ph; }
     const c = ob.ctx, col = ob.col;
     c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, Hh);
     const u = ob.u.x, ro = ob.rot.x * Math.PI / 180, cs = Math.cos(ro), sn = Math.sin(ro);
-    const R = W * 0.33, cx = W * 0.46, cy = Hh * 0.43, D = R * 0.3;
+    const R = W * 0.33, cx = W * 0.46, cy = Hh * 0.43, D = R * 0.3, ex = 0.36, ey = 0.93;
     const face = new Path2D();
     for (let i = 0; i < ob.A.length; i += 2) {
       const x0 = lerp(ob.A[i], ob.B[i], u), y0 = lerp(ob.A[i + 1], ob.B[i + 1], u);
@@ -1117,13 +1108,16 @@
       if (i) face.lineTo(x, y); else face.moveTo(x, y);
     }
     face.closePath();
-    /* Thân: mỗi lớp một màu nội suy liên tục theo độ sâu (không thành sọc), sáng bên trái tối bên phải như có đèn. */
-    const N = Math.max(14, Math.round(D / 1.2)), ex = 0.36, ey = 0.93;
+    /* Bóng mềm bằng radialGradient (rẻ hơn shadowBlur hàng chục lần). */
+    const sx = cx + ex * D, sy = cy + ey * D + R * 0.14;
+    const sh = c.createRadialGradient(sx, sy, R * 0.2, sx, sy, R * 1.38);
+    sh.addColorStop(0, 'rgba(0,0,0,.44)'); sh.addColorStop(0.65, 'rgba(0,0,0,.18)'); sh.addColorStop(1, 'rgba(0,0,0,0)');
+    c.fillStyle = sh; c.fillRect(0, 0, W, Hh);
+    const N = 8;
     for (let k = N; k >= 1; k--) {
       const f = k / N, base = mixA(col.s1, col.s2, Math.pow(f, 0.8));
       c.save();
       c.translate(ex * D * f, ey * D * f);
-      if (k === N) { c.shadowColor = 'rgba(0,0,0,.5)'; c.shadowBlur = R * 0.55; c.shadowOffsetY = R * 0.18; }
       const g = c.createLinearGradient(cx - R, cy, cx + R, cy);
       g.addColorStop(0, rgb(mixA(base, WHITE, 0.14))); g.addColorStop(0.55, rgb(base)); g.addColorStop(1, rgb(mixA(base, BLACK, 0.3)));
       c.fillStyle = g; c.fill(face);
@@ -1134,25 +1128,25 @@
     c.fillStyle = g; c.fill(face);
     c.save();
     c.clip(face);
-    /* Viền ngoài chỉ vừa đủ phủ phần bóng (chi phí làm mờ bóng tỉ lệ với diện tích hình được tô). */
-    const pad = R * 0.5, hole = new Path2D(); hole.rect(cx - R * 1.4 - pad, cy - R * 1.4 - pad, R * 2.8 + pad * 2, R * 2.8 + pad * 2); hole.addPath(face);
-    c.fillStyle = '#000';
-    c.shadowColor = 'rgba(0,0,0,.38)'; c.shadowBlur = R * 0.32; c.shadowOffsetX = -R * 0.09; c.shadowOffsetY = -R * 0.13;
-    c.fill(hole, 'evenodd');
-    c.shadowColor = 'rgba(255,255,255,.5)'; c.shadowBlur = R * 0.2; c.shadowOffsetX = R * 0.05; c.shadowOffsetY = R * 0.07;
-    c.fill(hole, 'evenodd');
-    c.shadowColor = 'transparent';
-    const sp = c.createRadialGradient(cx - R * 0.38, cy - R * 0.42, 0, cx - R * 0.38, cy - R * 0.42, R * 0.75);
-    sp.addColorStop(0, 'rgba(255,255,255,.28)'); sp.addColorStop(1, 'rgba(255,255,255,0)');
+    /* Viền sáng/tối bên trong mặt đất sét thay cho 2 pass hole shadowBlur. */
+    c.lineWidth = Math.max(2, R * 0.14);
+    c.strokeStyle = 'rgba(0,0,0,.22)';
+    c.save(); c.translate(-R * 0.05, -R * 0.07); c.stroke(face); c.restore();
+    c.strokeStyle = 'rgba(255,255,255,.32)';
+    c.lineWidth = Math.max(1.5, R * 0.09);
+    c.save(); c.translate(R * 0.04, R * 0.05); c.stroke(face); c.restore();
+    const sp = c.createRadialGradient(cx - R * 0.38, cy - R * 0.42, 0, cx - R * 0.38, cy - R * 0.42, R * 0.78);
+    sp.addColorStop(0, 'rgba(255,255,255,.3)'); sp.addColorStop(1, 'rgba(255,255,255,0)');
     c.fillStyle = sp; c.fillRect(0, 0, W, Hh);
     c.restore();
   }
-  /* Vẽ lại khối gom về một nhịp rAF, tối đa ~30 lần/giây: đổi dáng chậm, mắt không phân biệt được với 60. */
+  /* Vẽ lại khối gom về một nhịp rAF, tối đa ~18 lần/giây và bỏ qua khi đang cuộn. */
   let orbRaf = 0, orbLast = 0;
   function queueOrbs() { if (!orbRaf) orbRaf = requestAnimationFrame(flushOrbs); }
   function flushOrbs(t) {
     orbRaf = 0;
-    if (t - orbLast < 30) { queueOrbs(); return; }
+    if (d.hidden) return;
+    if (t - orbLast < 52 || t - M.view.t < 110) { queueOrbs(); return; }
     orbLast = t;
     orbs.forEach((ob) => { if (ob.dirty) { ob.dirty = false; render(ob); } });
   }
@@ -1194,9 +1188,9 @@
       w.classList.toggle('live', on);
       clearInterval(ob.timer);
       if (!on) return;
-      geo(ob); render(ob); place.apply();
-      /* Khối mờ (xa) đứng dáng: đổi dáng sau lớp mờ gần như không thấy mà vẫn tốn vẽ lại. */
-      if (!reduced && !ob.w.classList.contains('far')) ob.timer = setInterval(() => morph(ob), 7200 + ob.i * 1500);
+      geo(ob); ob.dirty = true; queueOrbs(); place.apply();
+      /* Trên điện thoại giữ khối đứng dáng (chỉ nổi/thị sai trên compositor), máy tính đổi dáng định kỳ. */
+      if (fine && !reduced && !ob.w.classList.contains('far')) ob.timer = setInterval(() => { if (!d.hidden) morph(ob); }, 8200 + ob.i * 1500);
     });
     /* Đổi màu chủ đề: đọc lại màu và vẽ lại ngay (trước khi trình duyệt chụp trạng thái mới cho hiệu ứng lộ màu). */
     new MutationObserver(() => orbs.forEach((ob) => { ob.col = null; if (ob.on) render(ob); })).observe(root, { attributes: true, attributeFilter: ['data-scheme'] });
@@ -1267,6 +1261,7 @@
     }
     addEventListener('scroll', () => {
       y = M.view.y;
+      if (SDA && !fine) return;
       if (on && !raf) { t0 = 0; quiet = 0; raf = requestAnimationFrame(frame); }
     }, { passive: true });
     /* Đo khi còn cách một màn (lúc IO báo, bố cục vừa tính xong nên đọc không tốn), để lúc hiện ra dải đã dời đúng chỗ. */
@@ -1275,52 +1270,67 @@
       if (vis && !measured) measure();
       on = vis;
       sec.classList.toggle('live', vis);
-      if (on && !raf) { t0 = 0; quiet = 0; y = lastY = scrollY; raf = requestAnimationFrame(frame); }
+      if (on && !raf && !(SDA && !fine)) { t0 = 0; quiet = 0; y = lastY = scrollY; raf = requestAnimationFrame(frame); }
     });
   })();
 
-  /* ================= Đường tiến độ dạng sóng nối ba bước Shizuku ================= */
+  /* ================= Đường tiến độ dạng sóng nối ba bước Shizuku (vẽ trên <canvas> 24 fps → 0 layout/recalc) ================= */
   (function stepsWave() {
     const ol = $('.steps');
     if (!ol) return;
     const steps = $$('.step', ol), shapes = steps.map((s) => $('.shape', s));
-    const NS = 'http://www.w3.org/2000/svg';
-    const svg = d.createElementNS(NS, 'svg'); svg.setAttribute('class', 'wv'); svg.setAttribute('aria-hidden', 'true');
-    const ina = d.createElementNS(NS, 'path'), act = d.createElementNS(NS, 'path'), stop = d.createElementNS(NS, 'circle');
-    ina.setAttribute('class', 'wv-ina'); act.setAttribute('class', 'wv-act'); stop.setAttribute('class', 'wv-stop'); stop.setAttribute('r', '2.5');
-    svg.append(ina, act, stop);
-    ol.prepend(svg);
-    let geo = null, phase = 0, on = false, raf = 0, t0 = 0;
+    const cv = d.createElement('canvas'); cv.className = 'wv'; cv.setAttribute('aria-hidden', 'true');
+    ol.prepend(cv);
+    const ctx = cv.getContext('2d');
+    let geo = null, phase = 0, on = false, raf = 0, t0 = 0, due = 0, colAct = '#b7c4ff', colIna = '#424659';
+    const readCols = () => {
+      const cs = getComputedStyle(root);
+      colAct = cs.getPropertyValue('--primary').trim() || '#b7c4ff';
+      colIna = cs.getPropertyValue('--secondary-c').trim() || '#424659';
+    };
+    readCols();
     const reached = steps.map(() => false);
     const prog = new Spring(0, 0.0005, owner(draw));
     function measure() {
       const r0 = ol.getBoundingClientRect();
+      if (!r0.width || !r0.height) return;
       const pts = shapes.map((s) => { const r = s.getBoundingClientRect(); return [r.left + r.width / 2 - r0.left, r.top + r.height / 2 - r0.top]; });
       const a = pts[0], b = pts[pts.length - 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
-      /* top = toạ độ trang của khung: lúc cuộn chỉ cần scrollY, không đọc lại bố cục mỗi sự kiện cuộn. */
-      geo = { a, b, L, top: r0.top + scrollY, ux: (b[0] - a[0]) / L, uy: (b[1] - a[1]) / L, at: pts.map((p) => ((p[0] - a[0]) * (b[0] - a[0]) + (p[1] - a[1]) * (b[1] - a[1])) / (L * L)), vert: Math.abs(b[1] - a[1]) > Math.abs(b[0] - a[0]) };
-      svg.setAttribute('viewBox', '0 0 ' + r0.width.toFixed(1) + ' ' + r0.height.toFixed(1));
-      svg.style.width = r0.width + 'px'; svg.style.height = r0.height + 'px';
+      const dpr = Math.min(1.5, devicePixelRatio || 1);
+      geo = { a, b, L, w: r0.width, h: r0.height, dpr, top: r0.top + scrollY, ux: (b[0] - a[0]) / L, uy: (b[1] - a[1]) / L, at: pts.map((p) => ((p[0] - a[0]) * (b[0] - a[0]) + (p[1] - a[1]) * (b[1] - a[1])) / (L * L)), vert: Math.abs(b[1] - a[1]) > Math.abs(b[0] - a[0]) };
+      const pw = Math.round(r0.width * dpr), ph = Math.round(r0.height * dpr);
+      if (cv.width !== pw || cv.height !== ph) { cv.width = pw; cv.height = ph; }
+      cv.style.width = r0.width + 'px'; cv.style.height = r0.height + 'px';
       draw();
     }
-    function line(s0, s1, amp) {
+    function strokeSeg(s0, s1, amp, col) {
       const { a, ux, uy } = geo, nx = -uy, ny = ux;
-      let p = '';
-      for (let s = s0; ; s += 3) {
-        const t = Math.min(s, s1), taper = Math.min(1, (t - s0) / 18, (s1 - t) / 18);
-        const w = amp * Math.max(0, taper) * Math.sin(t / 30 * Math.PI * 2 - phase);
-        p += (s === s0 ? 'M' : 'L') + (a[0] + ux * t + nx * w).toFixed(1) + ' ' + (a[1] + uy * t + ny * w).toFixed(1);
-        if (t >= s1) break;
+      ctx.strokeStyle = col; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.beginPath();
+      if (amp === 0) {
+        ctx.moveTo(a[0] + ux * s0, a[1] + uy * s0);
+        ctx.lineTo(a[0] + ux * s1, a[1] + uy * s1);
+      } else {
+        for (let s = s0; ; s += 4) {
+          const t = Math.min(s, s1), taper = Math.min(1, (t - s0) / 18, (s1 - t) / 18);
+          const w = amp * Math.max(0, taper) * Math.sin(t / 30 * Math.PI * 2 - phase);
+          const x = a[0] + ux * t + nx * w, y = a[1] + uy * t + ny * w;
+          if (s === s0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          if (t >= s1) break;
+        }
       }
-      return p;
+      ctx.stroke();
     }
     function draw() {
       if (!geo) return;
-      const { a, L, ux, uy } = geo, pr = clamp(prog.x, 0, 1), s = pr * L, gap = 12;
-      act.setAttribute('d', s > 1 ? line(0, s, 3.2) : '');
-      ina.setAttribute('d', s + gap < L - 2 ? line(s + gap, L, 0) : '');
-      stop.setAttribute('cx', (a[0] + ux * L).toFixed(1)); stop.setAttribute('cy', (a[1] + uy * L).toFixed(1));
-      stop.style.opacity = s + gap < L - 2 ? 1 : 0;
+      const { a, L, ux, uy, dpr, w, h } = geo, pr = clamp(prog.x, 0, 1), s = pr * L, gap = 12;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      if (s + gap < L - 2) strokeSeg(s + gap, L, 0, colIna);
+      if (s > 1) strokeSeg(0, s, 3.2, colAct);
+      if (s + gap < L - 2) {
+        ctx.fillStyle = colAct; ctx.beginPath(); ctx.arc(a[0] + ux * L, a[1] + uy * L, 2.5, 0, Math.PI * 2); ctx.fill();
+      }
       geo.at.forEach((t, i) => {
         const hit = pr > 0.002 && pr >= t - 0.02;
         if (hit !== reached[i]) {
@@ -1339,24 +1349,24 @@
       prog.to(v, SPEC.m3Spatial);
     }
     function frame(t) {
-      const dt = t0 ? Math.min(0.05, (t - t0) / 1000) : 0; t0 = t;
+      raf = on ? requestAnimationFrame(frame) : 0;
+      if (!on || d.hidden || t < due) return;
+      due = Math.max(due + 40, t - 8);
+      const dt = t0 ? Math.min(0.08, (t - t0) / 1000) : 0; t0 = t;
       phase = (phase + dt * 3.2) % (Math.PI * 2);
       draw();
-      raf = on ? requestAnimationFrame(frame) : 0;
     }
-    /* Khuất khỏi màn thì không đo, không đuổi lò xo theo cuộn (#303: bản cũ mỗi sự kiện cuộn ở BẤT KỲ đâu trên trang đều
-       chạy một nhịp lò xo + dựng lại đường sóng). Hiện lại thì IO đo và bắt kịp. */
     const fresh = () => { if (on) { measure(); target(); } };
+    new MutationObserver(() => { readCols(); if (on) draw(); }).observe(root, { attributes: true, attributeFilter: ['data-scheme'] });
     (d.fonts && d.fonts.ready ? d.fonts.ready : Promise.resolve()).then(fresh);
     addEventListener('resize', later(fresh, 150));
     M.refreshers.push(() => requestAnimationFrame(fresh));
     addEventListener('scroll', () => { if (on) target(); }, { passive: true });
-    /* Mục phía trên mở/đóng (Cách hoạt động, Câu hỏi) làm trang cao lên: đo lại vị trí đã lưu. */
     if ('ResizeObserver' in window) new ResizeObserver(later(() => { if (on) { measure(); target(); } }, 100)).observe(d.body);
     io([ol], { rootMargin: '60px 0px' }, (el, vis) => {
       on = vis;
       if (vis) { measure(); target(); }
-      if (on && !raf && !reduced) { t0 = 0; raf = requestAnimationFrame(frame); }
+      if (on && !raf && !reduced) { t0 = 0; due = 0; raf = requestAnimationFrame(frame); }
     });
   })();
 
@@ -1403,6 +1413,18 @@
     const N = 128, ALPHA = [0.62, 0.48, 0.34], WHICH = ['--amb1', '--amb2', '--amb1'];
     const ctxs = blobs.map((b) => { const c = d.createElement('canvas'); c.width = c.height = N; c.className = 'amb-cv'; b.appendChild(c); return c.getContext('2d'); });
     amb.classList.add('cv');
+    /* Hạt nhiễu 64×64 vẽ một lần (như rememberDitherBrush của app), thay cho bộ lọc SVG feTurbulence toàn màn hình. */
+    try {
+      const nc = d.createElement('canvas'); nc.width = nc.height = 64;
+      const nx = nc.getContext('2d'), img = nx.createImageData(64, 64), px = img.data;
+      let sd = 20260821;
+      for (let i = 0; i < px.length; i += 4) {
+        sd = (Math.imul(sd, 1664525) + 1013904223) >>> 0;
+        px[i] = px[i + 1] = px[i + 2] = 255; px[i + 3] = (sd >>> 24) & 255;
+      }
+      nx.putImageData(img, 0, 0);
+      amb.style.setProperty('--amb-noise', 'url(' + nc.toDataURL('image/png') + ')');
+    } catch (e) {}
     /* Màu đích đọc từ CSS (một nguồn sự thật: bảng màu + luật .amb[data-amb]); .amb.cv tắt chuyển tiếp CSS nên đọc ra đích ngay. */
     const rgbOf = (v) => {
       probe.clearRect(0, 0, 1, 1); probe.fillStyle = '#000'; probe.fillStyle = v; probe.fillRect(0, 0, 1, 1);
