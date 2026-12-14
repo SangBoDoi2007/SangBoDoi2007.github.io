@@ -2673,16 +2673,16 @@
         },
       },
       apps: {
-        grid: '4×2', gk: '4x2',
+        grid: '4×3', gk: '4x3',
         vi: {
-          src: 'assets/wd-apps-vi.webp?v=f25295f7', w: 720, h: 448,
+          src: 'assets/wd-apps-vi.webp?v=7ffa96fd', w: 720, h: 687,
           t: 'Cryo · Quản lý ứng dụng',
-          d: 'Quét ứng dụng đang chạy, xem danh sách Đang chạy / Đã đóng băng / Đã ghim, chọn mức đóng băng và dừng hoặc rã đông ngay ngoài màn hình chính.',
+          d: 'Quét ứng dụng đang chạy, xem danh sách Đang chạy / Đã đóng băng / Đã ghim, chọn mức đóng băng và dừng, đóng băng hoặc ghim từng app ngay ngoài màn hình chính.',
         },
         en: {
-          src: 'assets/wd-apps-en.webp?v=aea9ea73', w: 720, h: 448,
+          src: 'assets/wd-apps-en.webp?v=6980f481', w: 720, h: 687,
           t: 'Cryo · App manager',
-          d: 'Scan running apps, browse Running / Frozen / Pinned tabs, pick a freeze level and stop, freeze or thaw apps straight from your home screen.',
+          d: 'Scan running apps, browse Running / Frozen / Pinned tabs, pick a freeze level and stop, freeze or pin individual apps straight from your home screen.',
         },
       },
       switches: {
