@@ -44,7 +44,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:slnt,wdth,wght,ROND@-10..0,25..151,100..1000,0..100&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..600,0..1,0&icon_names=ac_unit,account_balance,add,alarm,all_inclusive,battery_charging_full,battery_full,bedtime,block,bolt,calendar_month,call,cancel,chat,check,check_circle,chevron_right,close,dark_mode,dashboard,developer_board,diamond,expand_less,expand_more,flight,forum,group,keep,layers,light_mode,lock,mail,map,memory,monitoring,music_note,newspaper,notifications_active,notifications_off,open_in_new,photo,picture_in_picture,play_arrow,refresh,restart_alt,rocket_launch,settings,shopping_bag,signal_cellular_alt,smart_display,speed,sports_esports,storage,subscriptions,sync,thermometer,thermostat,touch_app,translate,tune,undo,verified_user,warning,widgets,wifi&display=block">
-<link rel="stylesheet" href="assets/site.css?v=eb5f70ff">
+<link rel="stylesheet" href="assets/site.css?v=fd688627">
 </head>
 <body>
 <div class="amb" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -852,10 +852,11 @@
 </section>
 
 <!-- ============ Widget màn hình chính (ảnh chụp thật trên điện thoại, Cryo PRO) ============ -->
-<section class="wd-sec wrap" id="widgets" aria-labelledby="widgets-title" data-amb="t">
+<section class="wd-sec" id="widgets" aria-labelledby="widgets-title" data-amb="t">
   <div class="orbs" aria-hidden="true">
-    <div class="orb o10" data-shape="burst cookie9" data-c="tertiary primary" data-depth=".25" data-rot="-16"></div>
+    <div class="orb o10" data-shape="burst cookie9" data-c="tertiary primary" data-depth=".10" data-rot="-16"></div>
   </div>
+  <div class="wrap">
   <div class="wd-head">
     <span class="gd-eyebrow"><span class="ms" aria-hidden="true">widgets</span><span lang="vi">CRYO PRO · ẢNH CHỤP THỰC TẾ TRÊN ANDROID</span><span lang="en">CRYO PRO · REAL ANDROID CAPTURES</span></span>
     <h2 id="widgets-title" class="h2"><span lang="vi">7 widget ngay ngoài <span class="x-w" data-x="w">màn hình chính.</span></span><span lang="en">7 widgets right on your <span class="x-w" data-x="w">home screen.</span></span></h2>
@@ -864,7 +865,7 @@
   </div>
 
   <div class="wd-real">
-    <!-- Trái: Ảnh chụp màn hình chính Android thật (3 widget xếp cùng nhau: Game, Quản lý ứng dụng, Công tắc nhanh) -->
+    <!-- Trái: Ảnh chụp màn hình chính Android thật (tự đổi ảnh theo VI / EN) -->
     <div class="wd-phone-col">
       <div class="dev dev-port wd-phone">
         <div class="scr wd-phone-scr">
@@ -875,22 +876,26 @@
       <p class="wd-cap"><span lang="vi">Ảnh chụp thực tế trên màn hình chính Android: Cryo · Game, Quản lý ứng dụng 3 tab và Công tắc nhanh.</span><span lang="en">Real Android home screen capture: Cryo · Games, 3-tab App manager and Quick switches.</span></p>
     </div>
 
-    <!-- Phải: Xem ảnh chụp từng widget + 3 kiểu hiển thị thực tế -->
+    <!-- Phải: Xem cận cảnh từng widget chụp thật ở kích thước tối ưu (tự đổi ảnh theo VI / EN) + 3 kiểu giao diện -->
     <div class="wd-detail-col">
       <div class="wd-gallery">
         <div class="wd-gtabs" role="tablist" aria-label="Chọn widget để xem ảnh thật / Pick a widget capture">
-          <button type="button" class="wd-gtab" role="tab" data-wshot="device" aria-selected="true"><span lang="vi">Thiết bị</span><span lang="en">Device</span></button>
+          <button type="button" class="wd-gtab" role="tab" data-wshot="game" aria-selected="true"><span lang="vi">Cryo · Game</span><span lang="en">Cryo · Games</span></button>
+          <button type="button" class="wd-gtab" role="tab" data-wshot="device" aria-selected="false"><span lang="vi">Thiết bị</span><span lang="en">Device</span></button>
           <button type="button" class="wd-gtab" role="tab" data-wshot="res" aria-selected="false"><span lang="vi">Độ phân giải</span><span lang="en">Resolution</span></button>
-          <button type="button" class="wd-gtab" role="tab" data-wshot="toggles" aria-selected="false"><span lang="vi">Công tắc nhanh</span><span lang="en">Quick switches</span></button>
-          <button type="button" class="wd-gtab" role="tab" data-wshot="all" aria-selected="false"><span lang="vi">Tất cả trong một</span><span lang="en">All in one</span></button>
+          <button type="button" class="wd-gtab" role="tab" data-wshot="apps" aria-selected="false"><span lang="vi">Quản lý ứng dụng</span><span lang="en">App manager</span></button>
+          <button type="button" class="wd-gtab" role="tab" data-wshot="switches" aria-selected="false"><span lang="vi">Công tắc nhanh</span><span lang="en">Quick switches</span></button>
         </div>
-        <div class="wd-stage">
+        <div class="wd-stage" id="wd-stage" data-grid="4x2">
           <figure class="wd-shot-frame">
-            <img id="wd-shot-img" src="assets/wd-device.webp?v=8ca9bfc9" alt="Cryo · Thiết bị" width="465" height="767" loading="lazy" decoding="async">
+            <img id="wd-shot-img" src="assets/wd-game-vi.webp?v=95c273d8" alt="Cryo · Game" width="720" height="448" loading="lazy" decoding="async">
           </figure>
           <div class="wd-shot-copy">
-            <span class="wd-shot-badge"><span lang="vi">ẢNH KẾT XUẤT THẬT TRÊN ANDROID</span><span lang="en">REAL ANDROID WIDGET RENDER</span></span>
-            <h3 id="wd-shot-title">Cryo · Thiết bị</h3>
+            <div class="wd-shot-meta">
+              <span class="wd-shot-badge"><span lang="vi">ẢNH THẬT ANDROID 15</span><span lang="en">REAL ANDROID 15 CAPTURE</span></span>
+              <span class="wd-size-pill" id="wd-shot-grid">4×2</span>
+            </div>
+            <h3 id="wd-shot-title">Cryo · Game</h3>
             <p id="wd-shot-desc"></p>
           </div>
         </div>
@@ -898,21 +903,27 @@
 
       <div class="wd-styles-block">
         <div class="wd-styles-hd">
-          <b><span lang="vi">3 kiểu giao diện — tuỳ chỉnh từng widget hoặc Áp dụng cho tất cả</span><span lang="en">3 visual styles — set per widget or Apply to all</span></b>
+          <b><span lang="vi">3 kiểu giao diện thực tế — đổi riêng từng widget hoặc Áp dụng cho tất cả</span><span lang="en">3 real visual styles — set per widget or Apply to all</span></b>
         </div>
         <div class="wd-style-grid">
-          <figure class="wd-scard">
-            <img src="assets/wd-style-vivid.webp?v=f7c4e827" alt="Kiểu Rực rỡ / Vivid style" width="474" height="295" loading="lazy" decoding="async">
-            <figcaption><b><span lang="vi">Rực rỡ</span><span lang="en">Vivid</span></b><small><span lang="vi">Dải màu chủ đề, hình khối 3D</span><span lang="en">Theme gradient &amp; 3D shapes</span></small></figcaption>
-          </figure>
-          <figure class="wd-scard">
-            <img src="assets/wd-style-stage.webp?v=25bc6deb" alt="Kiểu Sân khấu / Stage style" width="473" height="292" loading="lazy" decoding="async">
-            <figcaption><b><span lang="vi">Sân khấu</span><span lang="en">Stage</span></b><small><span lang="vi">Ánh đèn một phía, nổi khối 3D</span><span lang="en">Directional light &amp; 3D depth</span></small></figcaption>
-          </figure>
-          <figure class="wd-scard">
-            <img src="assets/wd-style-poster.webp?v=322a14ef" alt="Kiểu Áp phích / Poster style" width="475" height="292" loading="lazy" decoding="async">
-            <figcaption><b><span lang="vi">Áp phích</span><span lang="en">Poster</span></b><small><span lang="vi">Màu phẳng đậm, chữ lớn, nhãn dán</span><span lang="en">Bold flat color &amp; big type</span></small></figcaption>
-          </figure>
+          <div class="wd-scard">
+            <img lang="vi" src="assets/wd-device-vi.webp?v=128d7006" alt="Kiểu Rực rỡ trên widget Thiết bị của Cryo" width="720" height="448" loading="lazy" decoding="async">
+            <img lang="en" src="assets/wd-device-en.webp?v=17069410" alt="Vivid visual style on the Cryo Device widget" width="720" height="448" loading="lazy" decoding="async">
+            <b><span lang="vi">Rực rỡ</span><span lang="en">Vivid</span></b>
+            <small><span lang="vi">Dải màu theo chủ đề hình nền, hình khối 3D mềm.</span><span lang="en">Theme-color gradient with soft 3D shapes.</span></small>
+          </div>
+          <div class="wd-scard">
+            <img lang="vi" src="assets/wd-st-stage-vi.webp?v=53a25e5a" alt="Kiểu Sân khấu trên widget Thiết bị của Cryo" width="640" height="398" loading="lazy" decoding="async">
+            <img lang="en" src="assets/wd-st-stage-en.webp?v=9e536f78" alt="Stage visual style on the Cryo Device widget" width="640" height="398" loading="lazy" decoding="async">
+            <b><span lang="vi">Sân khấu</span><span lang="en">Stage</span></b>
+            <small><span lang="vi">Ánh sáng chiếu từ một phía, nổi khối 3D dưới đèn.</span><span lang="en">Directional light with bold 3D depth.</span></small>
+          </div>
+          <div class="wd-scard">
+            <img lang="vi" src="assets/wd-st-poster-vi.webp?v=d257e177" alt="Kiểu Áp phích trên widget Thiết bị của Cryo" width="640" height="398" loading="lazy" decoding="async">
+            <img lang="en" src="assets/wd-st-poster-en.webp?v=00742979" alt="Poster visual style on the Cryo Device widget" width="640" height="398" loading="lazy" decoding="async">
+            <b><span lang="vi">Áp phích</span><span lang="en">Poster</span></b>
+            <small><span lang="vi">Màu phẳng đậm, đường nét đồ hoạ và nhãn dán rõ nét.</span><span lang="en">Bold flat color, crisp type and graphic accents.</span></small>
+          </div>
         </div>
       </div>
     </div>
@@ -929,6 +940,7 @@
     <li><span class="ms" aria-hidden="true">dashboard</span><b><span lang="vi">Tất cả trong một</span><span lang="en">All in one</span></b><small><span lang="vi">Game, Focus, công tắc &amp; trận gần nhất</span><span lang="en">Games, Focus, switches &amp; last play</span></small></li>
   </ul>
   <p class="wd-note"><span class="ms" aria-hidden="true">verified_user</span><span lang="vi">Widget màn hình chính thuộc Cryo PRO. Công tắc đổi thiết lập hoặc đóng băng app trên widget cần Shizuku; Android giới hạn tần suất cập nhật tự động nên bạn có thể chạm nút làm mới bất cứ lúc nào.</span><span lang="en">Home-screen widgets are part of Cryo PRO. Switches that change settings or freeze apps still need Shizuku; Android limits background widget refreshes, so tap refresh anytime for live numbers.</span></p>
+  </div>
 </section>
 
 <!-- ============ Miễn phí & PRO, quyền riêng tư ============ -->
@@ -1144,7 +1156,7 @@
 
 <script src="assets/polar.js?v=e293f86a" defer></script>
 <script src="assets/numerals.js?v=73d9e727" defer></script>
-<script src="assets/site.js?v=c1549a94" defer></script>
-<script src="assets/fx.js?v=034f2676" defer></script>
+<script src="assets/site.js?v=25c9bb0b" defer></script>
+<script src="assets/fx.js?v=09feda0b" defer></script>
 </body>
 </html>

@@ -1505,15 +1505,15 @@ html.cur-on, html.cur-on * { cursor: none !important; }
 }
 
 /* ---------- Khu trưng bày ảnh thực tế 7 Widget màn hình chính (#widgets, Cryo PRO) ---------- */
-.wd-sec { position: relative; isolation: isolate; padding-top: clamp(72px, 10vw, 136px); padding-bottom: clamp(24px, 4vw, 48px); }
+.wd-sec { position: relative; isolation: isolate; overflow-x: clip; padding-top: clamp(72px, 10vw, 136px); padding-bottom: clamp(24px, 4vw, 48px); }
 .wd-head { max-width: 50em; margin-bottom: clamp(28px, 4vw, 44px); }
 .wd-head .h2 { margin-top: 10px; margin-bottom: 16px; }
-.o10 { --s: min(320px, 26vw); right: -6%; top: 4%; opacity: .62; }
-@media (max-width: 960px) { .o10 { --s: 190px; right: -16%; top: 1%; opacity: .45; } }
+.o10 { --s: min(300px, 24vw); right: clamp(12px, 3vw, 48px); top: clamp(72px, 6vw, 96px); opacity: .62; }
+@media (max-width: 960px) { .o10 { --s: 164px; right: 6px; top: 72px; opacity: .45; } }
 
-.wd-real { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: clamp(24px, 4vw, 48px); align-items: start; }
+.wd-real { display: grid; grid-template-columns: minmax(0, 324px) minmax(0, 1fr); gap: clamp(24px, 3.6vw, 44px); align-items: start; }
 .wd-phone-col { display: flex; flex-direction: column; align-items: center; gap: 14px; }
-.wd-phone { width: min(332px, 100%); }
+.wd-phone { width: min(320px, 100%); }
 .wd-phone-scr { background: #0c0e14; padding: 0; }
 .wd-phone-scr img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .wd-cap { font-size: 13px; color: var(--on-surface-v); text-align: center; max-width: 34ch; line-height: 1.45; }
@@ -1535,31 +1535,41 @@ html.cur-on, html.cur-on * { cursor: none !important; }
 .wd-gtab:active { transform: scale(.96); }
 .wd-gtab[aria-selected="true"] { background: var(--primary); color: var(--on-primary); box-shadow: none; }
 
-.wd-stage { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: clamp(18px, 2.5vw, 28px); align-items: center; }
+.wd-stage { display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(0, .78fr); gap: clamp(18px, 2.4vw, 28px); align-items: center; }
 .wd-shot-frame {
-  margin: 0; border-radius: 26px; overflow: hidden; background: var(--surface-low);
-  box-shadow: 0 24px 48px -26px rgba(0,0,0,.85), inset 0 0 0 1px color-mix(in oklab, var(--outline-v) 90%, transparent);
+  margin: 0; display: grid; place-items: center; padding: clamp(10px, 1.5vw, 16px);
+  border-radius: 26px; background: color-mix(in oklab, var(--surface-low) 72%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--outline-v) 70%, transparent);
 }
 .wd-shot-frame img {
-  display: block; width: 100%; height: auto; max-height: 410px; object-fit: contain;
+  display: block; width: 100%; max-width: 460px; height: auto; object-fit: contain;
+  filter: drop-shadow(0 18px 28px rgba(0,0,0,.5));
   transition: opacity 220ms ease, transform 280ms var(--ease-spatial);
 }
-.wd-shot-frame img.swap { opacity: .25; transform: scale(.98); }
+.wd-stage[data-grid="4x1"] .wd-shot-frame { padding-block: clamp(22px, 3vw, 34px); }
+.wd-shot-frame img.swap { opacity: .2; transform: scale(.97); }
 .wd-shot-copy { display: grid; gap: 10px; align-content: center; }
+.wd-shot-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .wd-shot-badge { font-size: 11px; font-weight: 700; letter-spacing: .08em; color: var(--primary); }
+.wd-size-pill {
+  font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px;
+  background: var(--primary-c); color: var(--on-primary-c); font-variant-numeric: tabular-nums;
+}
 .wd-shot-copy h3 { font-size: clamp(22px, 1.8vw, 28px); font-weight: 700; letter-spacing: -.02em; line-height: 1.15; }
-.wd-shot-copy p { font-size: 15px; color: var(--on-surface-v); line-height: 1.55; max-width: 42ch; }
+.wd-shot-copy p { font-size: 14.8px; color: var(--on-surface-v); line-height: 1.55; max-width: 38ch; }
 
 .wd-styles-hd { margin-bottom: 14px; font-size: 14.5px; color: var(--on-surface); }
 .wd-style-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .wd-scard {
-  margin: 0; display: flex; flex-direction: column; gap: 10px; padding: 10px; border-radius: 22px;
+  display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 22px;
   background: var(--surface-high); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--outline-v) 75%, transparent);
 }
-.wd-scard img { display: block; width: 100%; aspect-ratio: 474 / 294; object-fit: cover; border-radius: 15px; }
-.wd-scard figcaption { display: grid; gap: 2px; padding: 0 4px 2px; }
-.wd-scard b { font-size: 14px; font-weight: 700; }
-.wd-scard small { font-size: 12px; color: var(--on-surface-v); line-height: 1.35; }
+.wd-scard img {
+  display: block; width: 100%; height: auto; object-fit: contain;
+  filter: drop-shadow(0 10px 18px rgba(0,0,0,.4));
+}
+.wd-scard b { font-size: 14.5px; font-weight: 700; margin-top: 2px; }
+.wd-scard small { font-size: 12.5px; color: var(--on-surface-v); line-height: 1.4; }
 
 /* Danh mục đủ 7 widget */
 .wd-all {
@@ -1583,19 +1593,18 @@ html.cur-on, html.cur-on * { cursor: none !important; }
 }
 @media (max-width: 680px) {
   .wd-stage { grid-template-columns: 1fr; }
-  .wd-shot-frame { max-width: 280px; margin-inline: auto; }
   .wd-style-grid { grid-template-columns: 1fr; }
 }
 
 /* ---------- Tối ưu hiệu năng hiển thị: content-visibility + containment cho khối dưới màn đầu ---------- */
 .a-card, .ledger, .wd-gallery, .wd-styles-block { contain: layout style paint; }
-.guide-sec, .undo-zone, .shz, .wd-sec, .price, .faq, .community, .end, .foot {
+.guide-sec, .undo-zone, .shz, .price, .faq, .community, .end, .foot {
   content-visibility: auto;
   contain-intrinsic-size: auto none auto 700px;
 }
 .end, .foot { contain-intrinsic-size: auto none auto 340px; }
 @supports not (content-visibility: auto) {
-  .guide-sec, .undo-zone, .shz, .wd-sec, .price, .faq, .community, .end, .foot { contain: layout style paint; }
+  .guide-sec, .undo-zone, .shz, .price, .faq, .community, .end, .foot { contain: layout style paint; }
 }
 
 /* ---------- Cộng đồng Discord ---------- */

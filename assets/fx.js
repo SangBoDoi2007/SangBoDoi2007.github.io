@@ -745,7 +745,7 @@
     const ensure = () => { if (!el) { [el, blob] = mk('m3-cursor'); [hel, ring] = mk('m3-cursor m3-halo'); } };
     if (fine) root.classList.add('cur-on');
     const HIT = 'a[href], button, summary, [role="switch"], [role="radio"], [role="button"], [role="tab"], .qa-ic, .ov, input[type="range"]';
-    const MAG = '.btn, .top-nav a, .brand, .seg button, .swatches button, .play-badge, .foot-links a, .more summary, .qa-ic, .rp-close, .rp-play, .a-sw, .res-presets button, .mon-tog, .ov-head, .ov-cht, .ov-afk, .ov-opt, .onb-theme, .onb-skip, .onb-back, .onb-cta, .onb-rail button, .fg-tabs button, .gp-chips button, .fz-lv, .pm-opt, .hub-nav button, .wd-gtab, .wd-scard';
+    const MAG = '.btn, .top-nav a, .brand, .seg button, .swatches button, .play-badge, .foot-links a, .more summary, .qa-ic, .rp-close, .rp-play, .a-sw, .res-presets button, .mon-tog, .ov-head, .ov-cht, .ov-afk, .ov-opt, .onb-theme, .onb-skip, .onb-back, .onb-cta, .onb-rail button, .fg-tabs button, .gp-chips button, .fz-lv, .pm-opt, .hub-nav button, .wd-gtab';
     /* Chữ "Cryo" cuối trang không dùng thấu kính: để hiệu ứng phình chữ tự nói. */
     const LENS = '.hero-h, .h2, .kin-row, .fx-h';
     /* Thấu kính CHỈ khi con trỏ nằm trên phần có chữ (user #303: rê ra khoảng trống bên phải tiêu đề mà con trỏ vẫn to —

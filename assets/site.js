@@ -2630,37 +2630,85 @@
 
   /* ---------- Khu trưng bày ảnh thực tế 7 Widget màn hình chính (#widgets, Cryo PRO) ---------- */
   (function widgetsDemo() {
-    const tabs = $$('.wd-gtab'), img = $('#wd-shot-img'), title = $('#wd-shot-title'), desc = $('#wd-shot-desc');
+    const tabs = $$('.wd-gtab'), stage = $('#wd-stage'), img = $('#wd-shot-img'), title = $('#wd-shot-title'), desc = $('#wd-shot-desc'), gridPill = $('#wd-shot-grid');
     if (!tabs.length || !img) return;
     const SHOTS = {
+      game: {
+        grid: '4×2', gk: '4x2',
+        vi: {
+          src: 'assets/wd-game-vi.webp?v=95c273d8', w: 720, h: 448,
+          t: 'Cryo · Game',
+          d: 'Mở game qua Cryo chỉ bằng một chạm, xem lần chơi gần nhất, nhiệt độ pin, mức Focus đang dùng và nút mở nhanh thiết lập riêng cho game đó.',
+        },
+        en: {
+          src: 'assets/wd-game-en.webp?v=19f818fe', w: 720, h: 448,
+          t: 'Cryo · Games',
+          d: 'Launch your game through Cryo in one tap, see the last session, battery temperature, active Focus level and jump straight into per-game settings.',
+        },
+      },
       device: {
-        src: 'assets/wd-device.webp?v=8ca9bfc9',
-        vi: { t: 'Cryo · Thiết bị', d: 'Vòng RAM dạng sóng M3, nhiệt độ pin, bộ nhớ trống, tần số quét và Chi tiết pin (chu kỳ sạc, điện áp, dung lượng). Chạm nút làm mới khi cần số mới.' },
-        en: { t: 'Cryo · Device', d: 'M3 wavy RAM ring, battery temperature, free storage, refresh rate and Battery details (charge cycles, voltage, capacity). Tap refresh anytime for fresh numbers.' },
+        grid: '4×2', gk: '4x2',
+        vi: {
+          src: 'assets/wd-device-vi.webp?v=128d7006', w: 720, h: 448,
+          t: 'Cryo · Thiết bị',
+          d: 'Vòng RAM lượn sóng M3 Expressive, mức pin, nhiệt độ pin, bộ nhớ trống và tần số quét màn hình ngay ngoài màn hình chính. Chạm làm mới để cập nhật số liệu tức thì.',
+        },
+        en: {
+          src: 'assets/wd-device-en.webp?v=17069410', w: 720, h: 448,
+          t: 'Cryo · Device',
+          d: 'M3 Expressive wavy RAM ring, battery level and temperature, free storage and display refresh rate right on your home screen. Tap refresh anytime for live numbers.',
+        },
       },
       res: {
-        src: 'assets/wd-res.webp?v=d0a57c7a',
-        vi: { t: 'Cryo · Độ phân giải', d: 'Chọn nhanh 100 / 85 / 70 / 50 / 30%, xem trực quan tỉ lệ điểm ảnh vẽ mỗi khung và đổi giữa Bộ đệm game với Toàn màn hình ngay ngoài màn hình chính.' },
-        en: { t: 'Cryo · Resolution', d: 'Switch between 100 / 85 / 70 / 50 / 30%, see the per-frame pixel ratio grid, and toggle Game buffer vs Whole display right from your home screen.' },
+        grid: '4×2', gk: '4x2',
+        vi: {
+          src: 'assets/wd-res-vi.webp?v=da8ad728', w: 720, h: 448,
+          t: 'Cryo · Độ phân giải',
+          d: 'Chuyển nhanh các mức 100 / 85 / 70 / 50 / 30%, tăng giảm tinh chỉnh với nút +/- và chọn chế độ Bộ đệm game hoặc Toàn màn hình ngay ngoài màn hình chính (cần Shizuku).',
+        },
+        en: {
+          src: 'assets/wd-res-en.webp?v=5319d46b', w: 720, h: 448,
+          t: 'Cryo · Resolution',
+          d: 'Switch between 100 / 85 / 70 / 50 / 30% presets, nudge with +/- buttons and toggle Game buffer or Whole display straight from your home screen (needs Shizuku).',
+        },
       },
-      toggles: {
-        src: 'assets/wd-toggles.webp?v=97812e44',
-        vi: { t: 'Cryo · Công tắc nhanh', d: 'Bật/tắt Focus Mode (chọn mức & ghim app), Độ phân giải, Cửa sổ theo dõi, Khóa 60 Hz, Không làm phiền, Wi-Fi độ trễ thấp và Màn hình AFK.' },
-        en: { t: 'Cryo · Quick switches', d: 'Toggle Focus Mode (level & pinned apps), Game resolution, Floating monitor, 60 Hz lock, Do Not Disturb, Low-latency Wi-Fi and AFK screen.' },
+      apps: {
+        grid: '4×2', gk: '4x2',
+        vi: {
+          src: 'assets/wd-apps-vi.webp?v=f25295f7', w: 720, h: 448,
+          t: 'Cryo · Quản lý ứng dụng',
+          d: 'Quét ứng dụng đang chạy, xem danh sách Đang chạy / Đã đóng băng / Đã ghim, chọn mức đóng băng và dừng hoặc rã đông ngay ngoài màn hình chính.',
+        },
+        en: {
+          src: 'assets/wd-apps-en.webp?v=aea9ea73', w: 720, h: 448,
+          t: 'Cryo · App manager',
+          d: 'Scan running apps, browse Running / Frozen / Pinned tabs, pick a freeze level and stop, freeze or thaw apps straight from your home screen.',
+        },
       },
-      all: {
-        src: 'assets/wd-all.webp?v=fff69d7b',
-        vi: { t: 'Cryo · Tất cả trong một', d: 'Gom game gần nhất, Focus Mode, độ phân giải, 5 công tắc nhanh, RAM/nhiệt pin và nút Lịch sử vào một widget duy nhất.' },
-        en: { t: 'Cryo · All in one', d: 'Combines your latest game, Focus Mode, render scale, 5 quick toggles, RAM/battery temp and History shortcut in one widget.' },
+      switches: {
+        grid: '4×1', gk: '4x1',
+        vi: {
+          src: 'assets/wd-switches.webp?v=cda2f488', w: 720, h: 208,
+          t: 'Cryo · Công tắc nhanh',
+          d: 'Bật/tắt một chạm Focus Mode, Độ phân giải game, Cửa sổ theo dõi, Khóa 60 Hz, Không làm phiền và Wi-Fi độ trễ thấp — biểu tượng biến hình M3 Expressive khi bật.',
+        },
+        en: {
+          src: 'assets/wd-switches.webp?v=cda2f488', w: 720, h: 208,
+          t: 'Cryo · Quick switches',
+          d: 'One-tap switches for Focus Mode, Game resolution, Floating monitor, 60 Hz lock, Do Not Disturb and Low-latency Wi-Fi — icons morph into M3 Expressive shapes when on.',
+        },
       },
     };
-    let cur = 'device';
+    let cur = 'game';
     const render = () => {
-      const s = SHOTS[cur], c = s[lang()];
+      const item = SHOTS[cur], c = item[lang()];
       tabs.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.wshot === cur)));
-      if (img.getAttribute('src') !== s.src) {
+      if (stage) stage.dataset.grid = item.gk;
+      if (gridPill) gridPill.textContent = item.grid;
+      if (img.getAttribute('src') !== c.src) {
         img.classList.add('swap');
-        img.src = s.src;
+        img.src = c.src;
+        img.width = c.w; img.height = c.h;
         img.alt = c.t;
         requestAnimationFrame(() => img.classList.remove('swap'));
       } else img.alt = c.t;
