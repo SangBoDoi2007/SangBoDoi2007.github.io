@@ -316,21 +316,26 @@
       if (t !== L.tx) { L.tx = t; L.c.style.transform = t ? 'translateX(' + t + 'px)' : ''; }
     });
   }
-  /* Chữ "nở" lần lượt trên compositor (y + scale + opacity): KHÔNG đổi fontVariationSettings hàng loạt lúc tải/cuộn
-     (bản cũ ép dựng >100 bản phông + 2,4 s Layout trên di động lúc mở trang). Giữ nguyên phông trộn cực đoan x-c/x-t/x-w
-     và hiệu ứng phình chữ theo chuột trên máy tính. */
-  function bloom(k, kit, delay, gap, done) {
+  /* Chữ "nở" lần lượt: trên máy tính (và chữ "Cryo" 4 ký tự cuối trang ở mọi máy) phục hồi đầy đủ hiệu ứng co giãn trục
+     phông từ hẹp-mảnh sang dáng gốc (L.a); trên điện thoại các tiêu đề dài dùng bay lên + scale trên compositor để giữ
+     khởi động nhẹ nhàng. Giữ nguyên phông trộn cực đoan x-c/x-t/x-w và hiệu ứng phình chữ theo con trỏ / ngón tay. */
+  function bloom(k, kit, delay, gap, done, forceAxis) {
     if (reduced) return;
     unpin(k);
     k.busy++;
-    k.words.forEach((w) => put(w, { y: 24, s: 0.96, o: 0 }));
+    const axis = fine || !!forceAxis;
+    if (axis) kit.forEach((L) => L.a.set(0));
+    k.words.forEach((w) => put(w, { y: axis ? 28 : 24, s: axis ? 1 : 0.96, o: 0 }));
     let i = 0;
     k.words.forEach((w, wi) => {
-      const t0 = delay + wi * Math.max(40, gap * 2);
+      const t0 = axis ? delay + i * gap : delay + wi * Math.max(40, gap * 2);
       setTimeout(() => go(w, { y: 0, s: 1, o: 1 }, SPEC.stage, SPEC.fade), t0);
-      i += w.querySelectorAll('.kc').length;
+      w.querySelectorAll('.kc').forEach(() => {
+        if (axis) { const L = kit[i]; setTimeout(() => L.a.to(1, SPEC.m3SlowSpatial), delay + i * gap); }
+        i++;
+      });
     });
-    const totalT = delay + k.words.length * Math.max(40, gap * 2) + 520;
+    const totalT = axis ? delay + i * gap + 820 : delay + k.words.length * Math.max(40, gap * 2) + 520;
     setTimeout(() => {
       k.busy--; k.bloomed = true;
       if (!k.busy && relockPending) { relockPending = false; relock(); }
@@ -388,7 +393,7 @@
     const swFlush = () => {
       swRaf = 0;
       swells.forEach((s) => {
-        if (!s.inView && !s.hot) return;
+        if (!s.inView && !s.hot && !s.always) return;
         if (s.k.busy || !shown(s.k.vis)) return;
         const r = s.k.el.getBoundingClientRect(), R = fsOf(s) * s.opt.reach, pad = R * 1.6;
         const near = swX > r.left - pad && swX < r.right + pad && swY > r.top - pad && swY < r.bottom + pad;
@@ -558,9 +563,9 @@
     });
   }
 
-  /* Chữ "Cryo" cỡ lớn cuối trang: mảnh và hẹp, phình mạnh theo con trỏ; trên điện thoại nở một lần khi cuộn tới. */
+  /* Chữ "Cryo" cỡ lớn cuối trang: mảnh và hẹp, nở co giãn khi hiện ra và phình mạnh theo con trỏ / ngón tay. */
   /* Chữ rất lớn: bậc trục mịn hơn (mỗi bậc wdth ở cỡ này là vài điểm ảnh) — chỉ 4 chữ cái nên dựng phông vẫn rẻ. */
-  const FIN = { w0a: 300, w0: 330, w1: 800, d0a: 75, d0: 92, d1: 125, reach: 0.55, tint: false, sw: 4, sd: 0.5, pad: true, gap: 0.06 };
+  const FIN = { w0a: 180, w0: 330, w1: 860, d0a: 50, d0: 92, d1: 128, reach: 0.58, tint: false, sw: 4, sd: 0.5, pad: true, gap: 0.06 };
   const finEl = $('.fin-word');
   /* Dựng lúc cần (#303): chữ cuối trang tới gần (cách một màn) mới tách + đo, không lúc tải. */
   if (finEl) {
@@ -573,7 +578,8 @@
     finEl.cryoSplit = true;
     const k = split(finEl, false), kit = letterKit(k, FIN);
     k.kern = true;
-    swell(k, kit, FIN);
+    const sw = swell(k, kit, FIN);
+    sw.always = true;
     /* Dải màu tô TỪNG chữ cái (CSS .fin-word.split .kc), kéo dài bằng cả từ và dời theo chỗ của chữ đó, nên nhìn vẫn là
        một dải liền. Trước đây cả khối chữ lẫn từ cùng tô background-clip:text: lúc từ đang bay lên (có transform), Chrome
        vẽ thêm một bản chữ của khối cha lệch hẳn sang trái — user #302 thấy "CryoCryo" mỗi lần chữ hiện ra. */
@@ -587,12 +593,15 @@
       });
     };
     finEl.classList.add('split');
-    /* Như dòng tiêu đề: khung cố định + contain để chữ phình chỉ bố cục lại bên trong. */
+    /* Như dòng tiêu đề: khung cố định + contain để chữ phình chỉ bố cục lại bên trong. Không bao giờ khoá ở 0 px. */
     const fitFin = () => {
       if (k.busy) return;
       unpin(k);
       kern(k);
-      finEl.classList.remove('kl-c'); finEl.style.height = ''; finEl.style.height = finEl.offsetHeight + 'px'; finEl.classList.add('kl-c');
+      finEl.classList.remove('kl-c'); finEl.style.height = '';
+      const h = finEl.offsetHeight;
+      if (!h) return;
+      finEl.style.height = h + 'px'; finEl.classList.add('kl-c');
       grad();
     };
     fitFin();
@@ -600,13 +609,20 @@
     (d.fonts && d.fonts.ready ? d.fonts.ready : Promise.resolve()).then(fitFin);
     if (!reduced) {
       k.words.forEach((w) => put(w, { o: 0 }));
-      io([finEl], { threshold: 0.4 }, (el, on, o) => {
+      io([finEl], { threshold: 0.25 }, (el, on, o) => {
         if (!on) return;
         if (o) o.unobserve(el);
-        bloom(k, kit, 0, 70, () => {
+        fitFin();
+        bloom(k, kit, 0, 75, () => {
           fitFin();
-          if (!fine && pin(k, FIN)) kit.forEach((L, i) => setTimeout(() => { L.u.to(0.55, SPEC.m3SlowSpatial); }, i * 110));
-        });
+          if (fine) prePinSoon(k);
+          if (!fine && pin(k, FIN)) {
+            kit.forEach((L, i) => {
+              setTimeout(() => { L.u.to(0.62, SPEC.m3SlowSpatial); }, i * 110);
+              setTimeout(() => { if (!sw.hot) L.u.to(0, SPEC.m3SlowSpatial); }, 1050 + i * 110);
+            });
+          }
+        }, true);
       });
     }
   }
@@ -729,7 +745,7 @@
     const ensure = () => { if (!el) { [el, blob] = mk('m3-cursor'); [hel, ring] = mk('m3-cursor m3-halo'); } };
     if (fine) root.classList.add('cur-on');
     const HIT = 'a[href], button, summary, [role="switch"], [role="radio"], [role="button"], [role="tab"], .qa-ic, .ov, input[type="range"]';
-    const MAG = '.btn, .top-nav a, .brand, .seg button, .swatches button, .play-badge, .foot-links a, .more summary, .qa-ic, .rp-close, .rp-play, .a-sw, .res-presets button, .mon-tog, .ov-head, .ov-cht, .ov-afk, .ov-opt, .onb-theme, .onb-skip, .onb-back, .onb-cta, .onb-rail button, .fg-tabs button, .gp-chips button, .fz-lv, .pm-opt, .hub-nav button, .wd-tab, .wd-sw, .wd-res button, .wd-ref, .wd-play, .wd-pill';
+    const MAG = '.btn, .top-nav a, .brand, .seg button, .swatches button, .play-badge, .foot-links a, .more summary, .qa-ic, .rp-close, .rp-play, .a-sw, .res-presets button, .mon-tog, .ov-head, .ov-cht, .ov-afk, .ov-opt, .onb-theme, .onb-skip, .onb-back, .onb-cta, .onb-rail button, .fg-tabs button, .gp-chips button, .fz-lv, .pm-opt, .hub-nav button, .wd-gtab, .wd-scard';
     /* Chữ "Cryo" cuối trang không dùng thấu kính: để hiệu ứng phình chữ tự nói. */
     const LENS = '.hero-h, .h2, .kin-row, .fx-h';
     /* Thấu kính CHỈ khi con trỏ nằm trên phần có chữ (user #303: rê ra khoảng trống bên phải tiêu đề mà con trỏ vẫn to —
@@ -869,7 +885,7 @@
       if (tgt) {
         const r = tgt.getBoundingClientRect(), isMag = tgt.matches(MAG);
         if (tgt.matches('input[type="range"]')) { kind = 'free'; size(8); chase(); }
-        else if (!r.width || r.height > (isMag ? 132 : 84) || r.width > (isMag ? 680 : 480)) { kind = 'soft'; size(44); chase(); }
+        else if (!r.width || r.height > (isMag ? 240 : 84) || r.width > (isMag ? 680 : 480)) { kind = 'soft'; size(44); chase(); }
         else {
           const f = frame(tgt, force), m = mags.get(tgt);
           const cx = f.l + f.w / 2 - (m ? m.x.x : 0), cy = f.t + f.h / 2 - (m ? m.y.x : 0), dx = px - cx, dy = py - cy;
@@ -1014,7 +1030,7 @@
     root.classList.add('tfx');
     const TAP_UP = { z: 1, k: 520 };
     const headAt = (node) => {
-      if (!node || !node.closest || !node.closest('.hero-h, .h2, .fx-h')) return null;
+      if (!node || !node.closest || !node.closest('.hero-h, .h2, .fx-h, .fin-word')) return null;
       const w = node.closest('.kw');
       if (!w || +getComputedStyle(w).opacity < 0.5) return null;
       const sw = swells.find((x) => x.k.vis.contains(node));

@@ -2236,12 +2236,13 @@
         p.redo = () => { xs = xsNow(); xs.forEach((el) => el.classList.add('xm')); last = -1; h.touch(); };
       }
       p.go = (on) => {
-        if (p.num) p.num.to(on ? 1 : 0, on ? SPEC.m3SlowSpatial : SPEC.m3Spatial);
-        if (p.head) {
-          /* Trong lúc biến hình: tên chương có lớp riêng (.chap.morphing, site.css) — đổi nét mỗi khung mà nằm chung mảng
-             ảnh thì vẽ lại cả vùng quanh nó (xem liveLayer trong fx.js). */
+        const tgt = on ? 1 : 0;
+        if (p.num) p.num.to(tgt, on ? SPEC.m3SlowSpatial : SPEC.m3Spatial);
+        if (p.head && (p.head.t !== tgt || p.head.x !== tgt || p.head.v !== 0)) {
+          /* Trong lúc biến hình: tên chương có lớp riêng (.chap.morphing, site.css) — chỉ gắn p.moving khi lò xo thật sự
+             chạy (nếu đã đứng đúng đích, Spring.to trả sớm và không bắn cryo:morphed → trước đây kẹt k.busy = 1 mãi). */
           if (!p.moving) { p.moving = true; clearTimeout(p.layerT); if (!reduced) chap.classList.add('morphing'); chap.dispatchEvent(new CustomEvent('cryo:morph')); }
-          p.head.to(on ? 1 : 0, on ? SPEC.m3SlowSpatial : SPEC.m3Spatial);
+          p.head.to(tgt, on ? SPEC.m3SlowSpatial : SPEC.m3Spatial);
         }
       };
       parts.push(p);
@@ -2627,109 +2628,48 @@
     }));
   })();
 
-  /* ---------- Khu trưng bày tương tác 7 Widget màn hình chính (#widgets, Cryo PRO) ---------- */
+  /* ---------- Khu trưng bày ảnh thực tế 7 Widget màn hình chính (#widgets, Cryo PRO) ---------- */
   (function widgetsDemo() {
-    const board = $('#wd-board'), styles = $('#wd-styles'), desc = $('#wd-style-desc');
-    if (!board || !styles) return;
-    const STYLE_COPY = {
-      vi: {
-        vivid: 'Rực rỡ: Dải màu theo chủ đề, hình khối 3D mềm theo màu hình nền.',
-        stage: 'Sân khấu: Ánh sáng chiếu từ một phía, game nổi khối 3D dưới đèn.',
-        poster: 'Áp phích: Màu phẳng đậm, chữ thật to, nhãn dán nổi bật.',
+    const tabs = $$('.wd-gtab'), img = $('#wd-shot-img'), title = $('#wd-shot-title'), desc = $('#wd-shot-desc');
+    if (!tabs.length || !img) return;
+    const SHOTS = {
+      device: {
+        src: 'assets/wd-device.webp?v=8ca9bfc9',
+        vi: { t: 'Cryo · Thiết bị', d: 'Vòng RAM dạng sóng M3, nhiệt độ pin, bộ nhớ trống, tần số quét và Chi tiết pin (chu kỳ sạc, điện áp, dung lượng). Chạm nút làm mới khi cần số mới.' },
+        en: { t: 'Cryo · Device', d: 'M3 wavy RAM ring, battery temperature, free storage, refresh rate and Battery details (charge cycles, voltage, capacity). Tap refresh anytime for fresh numbers.' },
       },
-      en: {
-        vivid: 'Vivid: Theme-color gradient with soft 3D shapes matching your wallpaper.',
-        stage: 'Stage: Light from one side, your game standing in 3D beneath it.',
-        poster: 'Poster: Bold flat color, giant type and stickers.',
+      res: {
+        src: 'assets/wd-res.webp?v=d0a57c7a',
+        vi: { t: 'Cryo · Độ phân giải', d: 'Chọn nhanh 100 / 85 / 70 / 50 / 30%, xem trực quan tỉ lệ điểm ảnh vẽ mỗi khung và đổi giữa Bộ đệm game với Toàn màn hình ngay ngoài màn hình chính.' },
+        en: { t: 'Cryo · Resolution', d: 'Switch between 100 / 85 / 70 / 50 / 30%, see the per-frame pixel ratio grid, and toggle Game buffer vs Whole display right from your home screen.' },
+      },
+      toggles: {
+        src: 'assets/wd-toggles.webp?v=97812e44',
+        vi: { t: 'Cryo · Công tắc nhanh', d: 'Bật/tắt Focus Mode (chọn mức & ghim app), Độ phân giải, Cửa sổ theo dõi, Khóa 60 Hz, Không làm phiền, Wi-Fi độ trễ thấp và Màn hình AFK.' },
+        en: { t: 'Cryo · Quick switches', d: 'Toggle Focus Mode (level & pinned apps), Game resolution, Floating monitor, 60 Hz lock, Do Not Disturb, Low-latency Wi-Fi and AFK screen.' },
+      },
+      all: {
+        src: 'assets/wd-all.webp?v=fff69d7b',
+        vi: { t: 'Cryo · Tất cả trong một', d: 'Gom game gần nhất, Focus Mode, độ phân giải, 5 công tắc nhanh, RAM/nhiệt pin và nút Lịch sử vào một widget duy nhất.' },
+        en: { t: 'Cryo · All in one', d: 'Combines your latest game, Focus Mode, render scale, 5 quick toggles, RAM/battery temp and History shortcut in one widget.' },
       },
     };
-    let curStyle = 'vivid';
-    const renderStyle = () => {
-      board.dataset.wstyle = curStyle;
-      if (desc) desc.textContent = STYLE_COPY[lang()][curStyle];
+    let cur = 'device';
+    const render = () => {
+      const s = SHOTS[cur], c = s[lang()];
+      tabs.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.wshot === cur)));
+      if (img.getAttribute('src') !== s.src) {
+        img.classList.add('swap');
+        img.src = s.src;
+        img.alt = c.t;
+        requestAnimationFrame(() => img.classList.remove('swap'));
+      } else img.alt = c.t;
+      if (title) title.textContent = c.t;
+      if (desc) desc.textContent = c.d;
     };
-    segInit(styles, 'wstyle', (v) => { curStyle = v; renderStyle(); });
-
-    /* Widget Thiết bị: nút làm mới số liệu */
-    const refBtn = $('#wd-ref'), ramEl = $('#wd-ram'), ringFg = $('#wd-ring-fg');
-    const batPct = $('#wd-bat-pct'), batW = $('#wd-bat-w'), batT = $('#wd-bat-t'), refTs = $('#wd-ref-ts');
-    const SAMPLES = [
-      { ram: 5.6, pct: 84, w: 2.1, t: 35.9 },
-      { ram: 5.9, pct: 83, w: 1.9, t: 35.6 },
-      { ram: 5.4, pct: 83, w: 2.3, t: 36.1 },
-    ];
-    let sIdx = 0;
-    const paintDev = (justRefreshed) => {
-      const s = SAMPLES[sIdx % SAMPLES.length];
-      if (ramEl) ramEl.textContent = num(s.ram, 1);
-      if (ringFg) ringFg.style.strokeDashoffset = (201.06 * (1 - s.ram / 11)).toFixed(1);
-      if (batPct) batPct.textContent = s.pct + '%';
-      if (batW) batW.textContent = num(s.w, 1) + ' W';
-      if (batT) batT.textContent = num(s.t, 1) + ' °C';
-      if (refTs && justRefreshed) {
-        const now = new Date(), hh = String(now.getHours()).padStart(2, '0'), mm = String(now.getMinutes()).padStart(2, '0');
-        refTs.textContent = lang() === 'vi' ? 'Đã làm mới lúc ' + hh + ':' + mm + ' · RAM & Chi tiết pin cập nhật' : 'Refreshed at ' + hh + ':' + mm + ' · RAM & Battery details updated';
-      }
-    };
-    if (refBtn) refBtn.addEventListener('click', () => {
-      sIdx++;
-      refBtn.classList.remove('spin'); void refBtn.offsetWidth; refBtn.classList.add('spin');
-      paintDev(true);
-    });
-
-    /* Widget Game: nút Chơi ngay */
-    const playBtn = $('#wd-play'), playLbl = $('#wd-play-lbl');
-    let playT = 0;
-    if (playBtn && playLbl) playBtn.addEventListener('click', () => {
-      clearTimeout(playT);
-      playLbl.textContent = lang() === 'vi' ? 'Đang mở Polar Run…' : 'Opening Polar Run…';
-      playT = setTimeout(() => {
-        playLbl.innerHTML = '<span lang="vi">Chơi ngay</span><span lang="en">Play now</span>';
-      }, 1500);
-    });
-
-    /* Widget Công tắc nhanh */
-    const sws = $$('.wd-sw', board), togSt = $('#wd-tog-st');
-    const paintToggles = () => {
-      const n = sws.filter((b) => b.getAttribute('aria-checked') === 'true').length;
-      if (togSt) togSt.textContent = lang() === 'vi' ? n + '/4 đang bật' : n + '/4 on';
-      sws.forEach((b) => {
-        const on = b.getAttribute('aria-checked') === 'true', sm = $('small', b), k = b.dataset.wsw;
-        if (!sm) return;
-        if (k === 'focus') sm.textContent = on ? (lang() === 'vi' ? 'Mức L2' : 'Level L2') : (lang() === 'vi' ? 'Tắt' : 'Off');
-        else if (k === 'afk') sm.textContent = on ? (lang() === 'vi' ? 'Đang bật' : 'Active') : (lang() === 'vi' ? 'Sẵn sàng' : 'Ready');
-        else sm.textContent = on ? (lang() === 'vi' ? 'Đang bật' : 'On') : (lang() === 'vi' ? 'Tắt' : 'Off');
-      });
-    };
-    sws.forEach((b) => b.addEventListener('click', () => {
-      b.setAttribute('aria-checked', String(b.getAttribute('aria-checked') !== 'true'));
-      paintToggles();
-    }));
-
-    /* Widget Độ phân giải */
-    const resBtns = $$('.wd-res button', board), resNum = $('#wd-res-num'), resPx = $('#wd-res-px'), methodBtn = $('#wd-method');
-    let wv = 70, wBuf = true;
-    const paintScale = () => {
-      if (resNum) resNum.textContent = String(wv);
-      const px = Math.round(wv * wv / 100);
-      if (resPx) resPx.textContent = lang() === 'vi' ? 'Mỗi khung hình vẽ ' + px + '% số điểm ảnh' : 'Each frame renders ' + px + '% of the pixels';
-      if (methodBtn) {
-        methodBtn.setAttribute('aria-pressed', String(wBuf));
-        methodBtn.innerHTML = wBuf
-          ? '<span lang="vi">Bộ đệm game</span><span lang="en">Game buffer</span>'
-          : '<span lang="vi">Toàn màn hình</span><span lang="en">Whole display</span>';
-      }
-    };
-    resBtns.forEach((b) => b.addEventListener('click', () => {
-      wv = +b.dataset.wv;
-      resBtns.forEach((x) => x.setAttribute('aria-checked', String(x === b)));
-      paintScale();
-    }));
-    if (methodBtn) methodBtn.addEventListener('click', () => { wBuf = !wBuf; paintScale(); });
-
-    const refreshAll = () => { renderStyle(); paintDev(false); paintToggles(); paintScale(); };
-    refreshers.push(refreshAll);
-    refreshAll();
+    tabs.forEach((b) => b.addEventListener('click', () => { cur = b.dataset.wshot; render(); }));
+    refreshers.push(render);
+    render();
   })();
 
   /* ---------- Bộ chọn gói Cryo PRO (Tuần / Tháng / Vĩnh viễn) ---------- */
