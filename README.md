@@ -1,6 +1,6 @@
 # Cryo — official website (`sangbodoi2007.github.io`)
 
-Landing page, privacy policy and `app-ads.txt` for **Cryo: Game Mode & FPS Meter** (`com.astvn.cryo`) by ASTVN Studios.
+Landing page, privacy policy and `app-ads.txt` for **Cryo: Game Mode & Launcher** (`com.astvn.cryo`) by ASTVN Studios.
 
 - Website: https://sangbodoi2007.github.io
 - Google Play: https://play.google.com/store/apps/details?id=com.astvn.cryo

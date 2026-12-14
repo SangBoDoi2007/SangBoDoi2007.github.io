@@ -43,8 +43,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:slnt,wdth,wght,ROND@-10..0,25..151,100..1000,0..100&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..600,0..1,0&icon_names=ac_unit,account_balance,add,alarm,all_inclusive,battery_charging_full,battery_full,bedtime,block,bolt,calendar_month,call,cancel,chat,check,check_circle,chevron_right,close,dark_mode,dashboard,developer_board,diamond,expand_less,expand_more,flight,forum,group,keep,layers,light_mode,lock,mail,map,memory,monitoring,music_note,newspaper,notifications_active,notifications_off,open_in_new,photo,picture_in_picture,play_arrow,restart_alt,rocket_launch,settings,shopping_bag,signal_cellular_alt,smart_display,speed,sports_esports,subscriptions,sync,thermometer,thermostat,touch_app,translate,tune,undo,verified_user,warning,wifi&display=block">
-<link rel="stylesheet" href="assets/site.css?v=60e2f540">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..600,0..1,0&icon_names=ac_unit,account_balance,add,alarm,all_inclusive,battery_charging_full,battery_full,bedtime,block,bolt,calendar_month,call,cancel,chat,check,check_circle,chevron_right,close,dark_mode,dashboard,developer_board,diamond,expand_less,expand_more,flight,forum,group,keep,layers,light_mode,lock,mail,map,memory,monitoring,music_note,newspaper,notifications_active,notifications_off,open_in_new,photo,picture_in_picture,play_arrow,refresh,restart_alt,rocket_launch,settings,shopping_bag,signal_cellular_alt,smart_display,speed,sports_esports,storage,subscriptions,sync,thermometer,thermostat,touch_app,translate,tune,undo,verified_user,warning,widgets,wifi&display=block">
+<link rel="stylesheet" href="assets/site.css?v=055ac10c">
 </head>
 <body>
 <div class="amb" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -60,6 +60,7 @@
       <a href="#features"><span lang="vi">Tính năng</span><span lang="en">Features</span></a>
       <a href="#guide"><span lang="vi">Hướng dẫn</span><span lang="en">Guides</span></a>
       <a href="#shizuku">Shizuku</a>
+      <a href="#widgets"><span lang="vi">Widget</span><span lang="en">Widgets</span></a>
       <a href="#pricing"><span lang="vi">Miễn phí & PRO</span><span lang="en">Free & PRO</span></a>
       <a href="#faq"><span lang="vi">Câu hỏi</span><span lang="en">FAQ</span></a>
     </nav>
@@ -135,17 +136,17 @@
           </div>
           <div class="hub-cards" data-b>
             <div class="hub-card"><span class="ms">tune</span><b><span lang="vi">Hiệu năng</span><span lang="en">Performance</span></b><small><span lang="vi">4 tùy chọn đang bật</span><span lang="en">Enabled options: 4</span></small></div>
-            <div class="hub-card"><span class="ms">layers</span><b><span lang="vi">Quản lý ứng dụng</span><span lang="en">App manager</span></b><small><span lang="vi">Ghim, đóng băng, dừng ứng dụng</span><span lang="en">Pin, freeze &amp; stop apps</span></small></div>
+            <div class="hub-card"><span class="ms">layers</span><b><span lang="vi">Quản lý ứng dụng</span><span lang="en">App manager</span></b><small><span lang="vi">3 app đang đóng băng · Ghim, dừng</span><span lang="en">3 apps frozen · Pin &amp; stop</span></small></div>
           </div>
           <div class="hub-rep" data-b>
             <b><span class="ms">monitoring</span><span lang="vi">Báo cáo sau khi chơi</span><span lang="en">Play reports</span></b>
             <p lang="vi">Mỗi lần chơi, từ lúc mở game tới lúc rời game, Cryo ghi thời gian chơi, nhiệt pin và pin đã dùng.</p>
             <p lang="en">Each time you play, from opening a game to leaving it, Cryo records play time, battery temperature and battery used.</p>
           </div>
-          <div class="hub-nav" data-b="up">
-            <span class="on"><i><span class="ms">dashboard</span></i><span lang="vi">Tổng quan</span><span lang="en">Overview</span></span>
-            <span><i><span class="ms">tune</span></i><span lang="vi">Hiệu năng</span><span lang="en">Performance</span></span>
-            <span><i><span class="ms">settings</span></i><span lang="vi">Thiết lập</span><span lang="en">Settings</span></span>
+          <div class="hub-nav" data-b="up" role="tablist" aria-label="Thanh điều hướng Cryo / Cryo navigation">
+            <button type="button" class="on" role="tab" aria-selected="true" aria-label="Tổng quan / Overview"><span class="ms" aria-hidden="true">dashboard</span><span class="hn-lbl"><span lang="vi">Tổng quan</span><span lang="en">Overview</span></span></button>
+            <button type="button" role="tab" aria-selected="false" aria-label="Hiệu năng / Performance"><span class="ms" aria-hidden="true">tune</span><span class="hn-lbl"><span lang="vi">Hiệu năng</span><span lang="en">Performance</span></span></button>
+            <button type="button" role="tab" aria-selected="false" aria-label="Thiết lập / Settings"><span class="ms" aria-hidden="true">settings</span><span class="hn-lbl"><span lang="vi">Thiết lập</span><span lang="en">Settings</span></span></button>
           </div>
         </div>
       </div>
@@ -168,13 +169,13 @@
   <div class="kin-row" data-dir="1"><div class="kin-track">
     <span class="ki"><span lang="vi">Độ phân giải kết xuất</span><span lang="en">Render resolution</span></span><span class="ks"><svg viewBox="0 0 100 100"><path/></svg></span>
     <span class="ki"><span lang="vi">Đóng băng app nền</span><span lang="en">Freeze background apps</span></span><span class="ks"><svg viewBox="0 0 100 100"><path/></svg></span>
-    <span class="ki"><span lang="vi">Khoá 60 Hz</span><span lang="en">60 Hz lock</span></span><span class="ks"><svg viewBox="0 0 100 100"><path/></svg></span>
+    <span class="ki"><span lang="vi">7 Widget màn hình chính</span><span lang="en">7 Home widgets</span></span><span class="ks"><svg viewBox="0 0 100 100"><path/></svg></span>
     <span class="ki"><span lang="vi">Cửa sổ theo dõi</span><span lang="en">Floating monitor</span></span><span class="ks"><svg viewBox="0 0 100 100"><path/></svg></span>
   </div></div>
   <div class="kin-row" data-dir="-1"><div class="kin-track">
-    <span class="ki"><span lang="vi">Không làm phiền</span><span lang="en">Do Not Disturb</span></span><span class="ks"><svg viewBox="0 0 100 100"><path/></svg></span>
+    <span class="ki"><span lang="vi">Thiết lập riêng từng game</span><span lang="en">Per-game profiles</span></span><span class="ks"><svg viewBox="0 0 100 100"><path/></svg></span>
     <span class="ki"><span lang="vi">Wi‑Fi độ trễ thấp</span><span lang="en">Low-latency Wi‑Fi</span></span><span class="ks"><svg viewBox="0 0 100 100"><path/></svg></span>
-    <span class="ki"><span lang="vi">Màn hình AFK</span><span lang="en">AFK screen</span></span><span class="ks"><svg viewBox="0 0 100 100"><path/></svg></span>
+    <span class="ki"><span lang="vi">Khoá 60 Hz &amp; AFK</span><span lang="en">60 Hz lock &amp; AFK</span></span><span class="ks"><svg viewBox="0 0 100 100"><path/></svg></span>
     <span class="ki"><span lang="vi">Thoát game là trả lại</span><span lang="en">Undone when you leave</span></span><span class="ks"><svg viewBox="0 0 100 100"><path/></svg></span>
   </div></div>
 </div>
@@ -291,14 +292,16 @@
             <summary><span lang="vi">Cách hoạt động</span><span lang="en">How it works</span><span class="ms" aria-hidden="true">expand_more</span></summary>
             <div class="more-body">
               <ul lang="vi">
-                <li><b>Nhẹ</b> chặn chạy ngầm, <b>Vừa</b> buộc dừng, <b>Mạnh</b> làm app không mở được cho tới khi rã đông, <b>Tối đa</b> vô hiệu hoá và ẩn app khỏi màn hình chính. Dữ liệu app vẫn giữ nguyên.</li>
-                <li>Focus Mode chừa ra app đang hiện, hình nền động và công cụ chơi game của hãng điện thoại. Cryo đề xuất ghim app bạn mở lại giữa lúc chơi; bạn tự chọn app nhắn tin nào được chừa.</li>
-                <li>Rã đông bằng một chạm. Không gỡ app nào trừ khi bạn chọn Gỡ cài đặt. Cần Shizuku.</li>
+                <li><b>Nhẹ (L1)</b> chặn chạy ngầm, nén RAM nền vào zRAM và chặn mạng nền (kèm Wi-Fi nền trong Focus Mode trên máy hỗ trợ) mà không đóng app. <b>Vừa (L2)</b> đóng hẳn và ngắt mạng khi đang đóng băng; bạn tự mở app thì app có mạng lại tới khi rời app.</li>
+                <li><b>Mạnh (L3)</b> tạm khoá không cho mở tới khi rã đông; <b>Tối đa (L4)</b> tắt hẳn và ẩn khỏi màn hình chính (dùng được cho cả app hệ thống đã cập nhật trên máy chặn tắt app). Dữ liệu app luôn giữ nguyên.</li>
+                <li><b>Minh bạch tiến trình:</b> Quản lý ứng dụng hiển thị RAM/CPU thời gian thực và liệt kê từng tiến trình kèm trạng thái thật. App mà máy cứ tự bật lại (trợ lý mặc định, bàn phím…) không còn bị đóng đi đóng lại — Cryo gắn nhãn <i>Hệ thống giữ chạy</i> và có nút bỏ làm trợ lý mặc định (rã đông sẽ trả lại vai trò).</li>
+                <li>Focus Mode chừa ra app đang hiện, hình nền động và công cụ chơi game của hãng máy. Rã đông bằng một chạm; không gỡ app nào trừ khi bạn chọn Gỡ cài đặt. Cần Shizuku.</li>
               </ul>
               <ul lang="en">
-                <li><b>Light</b> blocks background work, <b>Medium</b> force-stops, <b>Strong</b> keeps the app from opening until unfrozen, <b>Extreme</b> disables it and hides it from the launcher. App data is kept.</li>
-                <li>Focus Mode skips the app on screen, your live wallpaper and your phone maker's game tools. Cryo offers to pin apps you reopened mid-game; you choose which messaging apps it skips.</li>
-                <li>Unfreeze any app in one tap. Nothing is uninstalled unless you choose Uninstall. Needs Shizuku.</li>
+                <li><b>Light (L1)</b> blocks background work, compacts background RAM into zRAM and blocks background data (plus Wi-Fi during Focus Mode on supported phones) without closing the app. <b>Medium (L2)</b> force-stops and cuts network while frozen; open the app yourself and it stays online until you leave it.</li>
+                <li><b>Strong (L3)</b> pauses the app until unfrozen; <b>Extreme (L4)</b> disables and hides it from the launcher (also works for updated system apps on phones that block disabling). App data is always kept.</li>
+                <li><b>Process clarity:</b> App manager shows real-time RAM/CPU and lists every running process with its actual state. Apps your phone keeps restarting (default assistant, keyboard…) are no longer closed in a loop — Cryo marks them <i>Kept running by system</i> and offers a button to remove the default assistant role (thawing gives it back).</li>
+                <li>Focus Mode skips the foreground app, live wallpaper and your phone maker's game tools. Unfreeze in one tap; nothing is uninstalled unless you choose Uninstall. Needs Shizuku.</li>
               </ul>
             </div>
           </details>
@@ -337,8 +340,8 @@
                   <span class="fz-mode">Focus Mode</span>
                   <small class="fz-sub"><span lang="vi">Mức đóng băng app nền khi bạn vào game</span><span lang="en">How strongly background apps are frozen when a game starts</span></small>
                   <div class="fz-levels" role="radiogroup" aria-label="Mức đóng băng / Freeze level">
-                    <button type="button" role="radio" class="fz-lv" data-lv="1" aria-checked="false"><span class="lvb l1">L1</span><b><span lang="vi">Nhẹ: chặn chạy ngầm</span><span lang="en">Light: block background activity</span><em><span lang="vi">• Đang chọn</span><span lang="en">• Selected</span></em></b><small><span lang="vi">App không được chạy ngầm. Mở ra vẫn dùng bình thường.</span><span lang="en">The app cannot run in the background. It still opens and works normally.</span></small></button>
-                    <button type="button" role="radio" class="fz-lv" data-lv="2" aria-checked="true"><span class="lvb l2">L2</span><b><span lang="vi">Vừa: đóng app</span><span lang="en">Medium: close the app</span><em><span lang="vi">• Đang chọn</span><span lang="en">• Selected</span></em></b><small><span lang="vi">Như mức Nhẹ, và app bị đóng hẳn. Bạn vẫn mở được, app sẽ chạy lại từ đầu.</span><span lang="en">Light, and the app is closed. You can still open it; it starts from scratch.</span></small></button>
+                    <button type="button" role="radio" class="fz-lv" data-lv="1" aria-checked="false"><span class="lvb l1">L1</span><b><span lang="vi">Nhẹ: chặn chạy ngầm</span><span lang="en">Light: block background activity</span><em><span lang="vi">• Đang chọn</span><span lang="en">• Selected</span></em></b><small><span lang="vi">Chặn chạy ngầm, nén RAM vào zRAM và chặn mạng nền (kèm Wi-Fi khi bật Focus Mode trên máy hỗ trợ). Mở ra vẫn dùng bình thường.</span><span lang="en">Blocks background work, compacts RAM to zRAM and blocks background network (plus Wi-Fi in Focus Mode on supported phones). Opens normally.</span></small></button>
+                    <button type="button" role="radio" class="fz-lv" data-lv="2" aria-checked="true"><span class="lvb l2">L2</span><b><span lang="vi">Vừa: đóng app</span><span lang="en">Medium: close the app</span><em><span lang="vi">• Đang chọn</span><span lang="en">• Selected</span></em></b><small><span lang="vi">Đóng hẳn app và ngắt mạng khi đang đóng băng (trên máy hỗ trợ). Tự mở app thì app chạy và có mạng lại tới khi rời app.</span><span lang="en">Closes the app and cuts its network while frozen (on supported phones). Open it yourself and it runs online until you leave it.</span></small></button>
                     <button type="button" role="radio" class="fz-lv" data-lv="3" aria-checked="false"><span class="lvb l3">L3</span><b><span lang="vi">Mạnh: tạm khoá app</span><span lang="en">Strong: pause the app</span><em><span lang="vi">• Đang chọn</span><span lang="en">• Selected</span></em></b><small><span lang="vi">Biểu tượng thường chuyển xám và không mở được cho tới khi rã đông.</span><span lang="en">Its icon usually turns grey and it will not open until you unfreeze it.</span></small></button>
                     <button type="button" role="radio" class="fz-lv" data-lv="4" aria-checked="false"><span class="lvb l4">L4</span><b><span lang="vi">Tối đa: tắt hẳn app</span><span lang="en">Extreme: turn the app off</span><em><span lang="vi">• Đang chọn</span><span lang="en">• Selected</span></em></b><small><span lang="vi">Biểu tượng biến khỏi màn hình chính cho tới khi rã đông.</span><span lang="en">Its icon disappears from your home screen until you unfreeze it.</span></small></button>
                   </div>
@@ -486,13 +489,13 @@
                 <li>Màn hình AFK: game vẫn tốn pin, chỉ màn hình bớt tiêu thụ. Đừng bấm nút nguồn: máy sẽ ngủ và game bị dừng.</li>
                 <li>Không làm phiền: thông báo vẫn đến, chỉ không kêu và không hiện lên màn hình. Âm thanh game và báo thức vẫn bình thường. Nếu bạn đã tự bật Không làm phiền, Cryo để nguyên.</li>
                 <li>Khoá 60 Hz giữ màn hình ở 60 Hz thay vì 90 hay 120 Hz, trên máy cho phép. Tắt công tắc là về tần số quét mặc định.</li>
-                <li>Wi-Fi độ trễ thấp (Android 10 trở lên) dùng chế độ có sẵn của Android. Tác dụng tuỳ chip Wi-Fi của máy.</li>
+                <li>Wi-Fi độ trễ thấp (Android 10 trở lên) dùng chế độ có sẵn của Android. Cryo đọc lại từ hệ thống để xác minh máy có thật sự chuyển chế độ hay không, và hiện trạng thái thật ngay trong cửa sổ theo dõi mở rộng. Tác dụng tuỳ chip Wi-Fi.</li>
               </ul>
               <ul lang="en">
                 <li>AFK screen: the game still uses battery, only the display draws less. Don't press the power button: the phone sleeps and the game stops.</li>
                 <li>Do Not Disturb: notifications still arrive, they just don't ring or pop up. Game sound and alarms work as usual. If you turned on Do Not Disturb yourself, Cryo leaves it alone.</li>
                 <li>60 Hz lock keeps the screen at 60 Hz instead of 90 or 120 Hz, on phones that allow it. Switch it off and the default refresh rate is back.</li>
-                <li>Low-latency Wi-Fi (Android 10+) uses Android's own mode. The effect depends on the Wi-Fi chip.</li>
+                <li>Low-latency Wi-Fi (Android 10+) uses Android's own mode. Cryo reads back from the system to verify whether the phone actually switched modes and shows the real status inside the expanded floating monitor. The effect depends on the Wi-Fi chip.</li>
               </ul>
             </div>
           </details>
@@ -620,7 +623,9 @@
                     <span></span><span class="h"><span lang="vi">Lần này</span><span lang="en">This time</span></span><span class="h"><span lang="vi">Lần trước</span><span lang="en">Last time</span></span><i></i>
                     <span class="l"><span lang="vi">Thời gian chơi</span><span lang="en">Play time</span></span><span><span lang="vi">4 phút 51 giây</span><span lang="en">4 min 51 s</span></span><span><span lang="vi">12 phút 6 giây</span><span lang="en">12 min 6 s</span></span>
                     <span class="l"><span lang="vi">Pin nóng nhất</span><span lang="en">Battery peak</span></span><span><span lang="vi">36,7 °C</span><span lang="en">36.7 °C</span></span><span><span lang="vi">37,4 °C</span><span lang="en">37.4 °C</span></span>
-                    <small><span lang="vi">Lần trước bắt đầu hôm qua</span><span lang="en">The previous one started yesterday</span></small>
+                    <span class="l"><span lang="vi">Pin đã dùng</span><span lang="en">Battery used</span></span><span>1%</span><span>2%</span>
+                    <span class="l"><span lang="vi">Công suất TB</span><span lang="en">Avg power</span></span><span><span lang="vi">2,1 W</span><span lang="en">2.1 W</span></span><span><span lang="vi">2,4 W</span><span lang="en">2.4 W</span></span>
+                    <small><span lang="vi">Lần trước bắt đầu hôm qua · Có thêm so sánh FPS khi đo FPS</span><span lang="en">The previous one started yesterday · Adds FPS comparison when FPS is measured</span></small>
                   </div>
                   <b class="rp-sec"><span lang="vi">Polar Run — các lần chơi đã ghi</span><span lang="en">Polar Run — recorded sessions</span></b>
                   <p class="rp-rec"><span lang="vi">6 lần chơi · tổng 48 phút · lâu nhất 12 phút 6 giây</span><span lang="en">6 sessions · 48 min in total · longest 12 min 6 s</span></p>
@@ -703,6 +708,7 @@
           <button type="button" role="tab" data-fg="res" aria-selected="true"><span lang="vi">Độ phân giải</span><span lang="en">Resolution</span></button>
           <button type="button" role="tab" data-fg="focus" aria-selected="false">Focus Mode</button>
           <button type="button" role="tab" data-fg="ov" aria-selected="false"><span lang="vi">Cửa sổ nổi</span><span lang="en">Overlay</span></button>
+          <button type="button" role="tab" data-fg="wd" aria-selected="false"><span lang="vi">Widget (PRO)</span><span lang="en">Widgets (PRO)</span></button>
           <button type="button" role="tab" data-fg="bg" aria-selected="false"><span lang="vi">Chạy nền</span><span lang="en">Background</span></button>
         </div>
         <div class="fg-card" id="fg-card" aria-live="polite">
@@ -845,6 +851,136 @@
   </div>
 </section>
 
+<!-- ============ Widget màn hình chính (Cryo PRO, v1.0.85–v1.0.89) ============ -->
+<section class="wd-sec wrap" id="widgets" aria-labelledby="widgets-title" data-amb="t">
+  <div class="orbs" aria-hidden="true">
+    <div class="orb o10" data-shape="burst cookie9" data-c="tertiary primary" data-depth=".25" data-rot="-16"></div>
+  </div>
+  <div class="wd-head">
+    <span class="gd-eyebrow"><span class="ms" aria-hidden="true">widgets</span><span lang="vi">CRYO PRO · MÀN HÌNH CHÍNH</span><span lang="en">CRYO PRO · HOME SCREEN</span></span>
+    <h2 id="widgets-title" class="h2"><span lang="vi">7 widget ngay ngoài <span class="x-w" data-x="w">màn hình chính.</span></span><span lang="en">7 widgets right on your <span class="x-w" data-x="w">home screen.</span></span></h2>
+    <p class="lead" lang="vi">Mở game một chạm, bật tắt Focus Mode, chọn độ phân giải, đóng băng app và xem pin, nhiệt độ, RAM hay báo cáo gần nhất mà không cần mở Cryo. Đổi giữa 3 kiểu hiển thị cho từng widget hoặc áp dụng cho tất cả.</p>
+    <p class="lead" lang="en">Launch games in one tap, flip Focus Mode, pick render scale, freeze apps and check battery, temperature, RAM or your last session without opening Cryo. Switch between 3 visual styles per widget or apply to all.</p>
+  </div>
+
+  <div class="wd-toolbar">
+    <div class="seg wd-styles" id="wd-styles" role="group" aria-label="Kiểu widget / Widget style">
+      <button type="button" class="wd-tab" data-wstyle="vivid" aria-pressed="true"><span lang="vi">Rực rỡ</span><span lang="en">Vivid</span></button>
+      <button type="button" class="wd-tab" data-wstyle="stage" aria-pressed="false"><span lang="vi">Sân khấu</span><span lang="en">Stage</span></button>
+      <button type="button" class="wd-tab" data-wstyle="poster" aria-pressed="false"><span lang="vi">Áp phích</span><span lang="en">Poster</span></button>
+    </div>
+    <p class="wd-style-desc" id="wd-style-desc" aria-live="polite"></p>
+  </div>
+
+  <div class="wd-board" id="wd-board" data-wstyle="vivid">
+    <!-- 1. Cryo · Thiết bị -->
+    <article class="wd-card wd-device">
+      <div class="wd-top">
+        <span class="wd-tag"><span class="ms" aria-hidden="true">memory</span><span lang="vi">Cryo · Thiết bị</span><span lang="en">Cryo · Device</span></span>
+        <button type="button" class="wd-ref" id="wd-ref" aria-label="Làm mới số liệu / Refresh metrics"><span class="ms" aria-hidden="true">refresh</span></button>
+      </div>
+      <div class="wd-dev-main">
+        <div class="wd-ring-wrap">
+          <svg viewBox="0 0 80 80" class="wd-ring" aria-hidden="true">
+            <circle cx="40" cy="40" r="32" class="wd-ring-bg"/>
+            <circle cx="40" cy="40" r="32" class="wd-ring-fg" id="wd-ring-fg"/>
+          </svg>
+          <span class="wd-ring-val"><b id="wd-ram">5,6</b><small>GB</small></span>
+        </div>
+        <div class="wd-dev-stats">
+          <div class="wd-stat">
+            <span class="ms" aria-hidden="true">battery_charging_full</span>
+            <div>
+              <b><span id="wd-bat-pct">84%</span> · <span id="wd-bat-w">2,1 W</span></b>
+              <small><span lang="vi">Chi tiết pin · còn ~6g 20p</span><span lang="en">Battery details · ~6h 20m left</span></small>
+            </div>
+          </div>
+          <div class="wd-stat">
+            <span class="ms" aria-hidden="true">thermometer</span>
+            <div>
+              <b><span id="wd-bat-t">35,9 °C</span> · <span class="wd-cool"><span lang="vi">Mát</span><span lang="en">Cool</span></span></b>
+              <small><span lang="vi">Nhiệt pin · chạm làm mới để đọc sâu</span><span lang="en">Battery temp · tap refresh for deep read</span></small>
+            </div>
+          </div>
+          <div class="wd-stat wd-stor">
+            <span class="ms" aria-hidden="true">storage</span>
+            <div class="wd-stor-b">
+              <div class="wd-stor-row"><span><span lang="vi">Bộ nhớ trống</span><span lang="en">Free storage</span></span><b>68 GB</b></div>
+              <span class="wd-bar"><i style="width:72%"></i></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="wd-foot" id="wd-ref-ts"><span lang="vi">Cập nhật vừa xong · Chạm nút làm mới khi cần số mới</span><span lang="en">Updated just now · Tap refresh anytime for fresh numbers</span></p>
+    </article>
+
+    <!-- 2. Cryo · Game -->
+    <article class="wd-card wd-game">
+      <div class="wd-top">
+        <span class="wd-tag"><span class="ms" aria-hidden="true">sports_esports</span><span lang="vi">Cryo · Game</span><span lang="en">Cryo · Games</span></span>
+        <span class="wd-sticker">7D · 48m</span>
+      </div>
+      <div class="wd-game-hero">
+        <span class="wd-game-ic"><img src="assets/polar-icon.webp?v=97926a98" alt="" width="56" height="56" loading="lazy"></span>
+        <div class="wd-game-tx">
+          <b>Polar Run</b>
+          <small><span lang="vi">Mở gần nhất · 70% · Focus L2</span><span lang="en">Last played · 70% · Focus L2</span></small>
+        </div>
+      </div>
+      <div class="wd-game-foot">
+        <div class="wd-7d" aria-hidden="true">
+          <i style="--h:36%"></i><i style="--h:68%"></i><i style="--h:24%"></i><i style="--h:88%"></i><i style="--h:52%"></i><i style="--h:44%"></i><i class="now" style="--h:76%"></i>
+        </div>
+        <button type="button" class="wd-play" id="wd-play"><span class="ms" aria-hidden="true">play_arrow</span><span id="wd-play-lbl"><span lang="vi">Chơi ngay</span><span lang="en">Play now</span></span></button>
+      </div>
+    </article>
+
+    <!-- 3. Cryo · Công tắc nhanh -->
+    <article class="wd-card wd-toggles">
+      <div class="wd-top">
+        <span class="wd-tag"><span class="ms" aria-hidden="true">tune</span><span lang="vi">Cryo · Công tắc nhanh</span><span lang="en">Cryo · Quick switches</span></span>
+        <span class="wd-chip-st" id="wd-tog-st"></span>
+      </div>
+      <div class="wd-sw-grid">
+        <button type="button" class="wd-sw" role="switch" aria-checked="true" data-wsw="focus"><span class="ms" aria-hidden="true">flight</span><b>Focus Mode</b><small><span lang="vi">Mức L2</span><span lang="en">Level L2</span></small></button>
+        <button type="button" class="wd-sw" role="switch" aria-checked="true" data-wsw="ov"><span class="ms" aria-hidden="true">picture_in_picture</span><b><span lang="vi">Cửa sổ nổi</span><span lang="en">Monitor</span></b><small><span lang="vi">Đang bật</span><span lang="en">On</span></small></button>
+        <button type="button" class="wd-sw" role="switch" aria-checked="false" data-wsw="dnd"><span class="ms" aria-hidden="true">notifications_off</span><b><span lang="vi">Không làm phiền</span><span lang="en">DND</span></b><small><span lang="vi">Tắt</span><span lang="en">Off</span></small></button>
+        <button type="button" class="wd-sw" role="switch" aria-checked="false" data-wsw="afk"><span class="ms" aria-hidden="true">bedtime</span><b><span lang="vi">Màn hình AFK</span><span lang="en">AFK screen</span></b><small><span lang="vi">Sẵn sàng</span><span lang="en">Ready</span></small></button>
+      </div>
+    </article>
+
+    <!-- 4. Cryo · Độ phân giải -->
+    <article class="wd-card wd-scale">
+      <div class="wd-top">
+        <span class="wd-tag"><span class="ms" aria-hidden="true">layers</span><span lang="vi">Cryo · Độ phân giải</span><span lang="en">Cryo · Resolution</span></span>
+        <button type="button" class="wd-pill" id="wd-method" aria-pressed="true"><span lang="vi">Bộ đệm game</span><span lang="en">Game buffer</span></button>
+      </div>
+      <div class="wd-res-head">
+        <b class="wd-res-big"><span id="wd-res-num">70</span>%</b>
+        <span class="wd-res-px" id="wd-res-px"></span>
+      </div>
+      <div class="wd-res" role="radiogroup" aria-label="Mức độ phân giải widget / Widget resolution">
+        <button type="button" role="radio" data-wv="50" aria-checked="false">50%</button>
+        <button type="button" role="radio" data-wv="70" aria-checked="true">70%</button>
+        <button type="button" role="radio" data-wv="85" aria-checked="false">85%</button>
+        <button type="button" role="radio" data-wv="100" aria-checked="false">100%</button>
+      </div>
+    </article>
+  </div>
+
+  <!-- Danh mục đủ cả 7 widget trong app -->
+  <ul class="wd-all" aria-label="Danh sách 7 widget của Cryo / All 7 Cryo widgets">
+    <li><span class="ms" aria-hidden="true">sports_esports</span><b><span lang="vi">Cryo · Game</span><span lang="en">Cryo · Games</span></b><small><span lang="vi">Mở game một chạm, thẻ 7 ngày</span><span lang="en">One-tap launch &amp; 7-day card</span></small></li>
+    <li><span class="ms" aria-hidden="true">tune</span><b><span lang="vi">Công tắc nhanh</span><span lang="en">Quick switches</span></b><small><span lang="vi">Focus Mode, Cửa sổ nổi, DND, AFK</span><span lang="en">Focus Mode, Monitor, DND, AFK</span></small></li>
+    <li><span class="ms" aria-hidden="true">layers</span><b><span lang="vi">Độ phân giải</span><span lang="en">Resolution</span></b><small><span lang="vi">Đổi mức %, cách hạ &amp; khóa liên tục</span><span lang="en">Scale %, method &amp; continuous lock</span></small></li>
+    <li><span class="ms" aria-hidden="true">ac_unit</span><b><span lang="vi">Quản lý ứng dụng</span><span lang="en">App manager</span></b><small><span lang="vi">3 tab Đang chạy / Đóng băng / Đã ghim</span><span lang="en">Running / Frozen / Pinned tabs</span></small></li>
+    <li><span class="ms" aria-hidden="true">monitoring</span><b><span lang="vi">Báo cáo sau chơi</span><span lang="en">Play reports</span></b><small><span lang="vi">Lật trận, so lần trước &amp; 7 ngày qua</span><span lang="en">Browse sessions, compare &amp; 7-day log</span></small></li>
+    <li><span class="ms" aria-hidden="true">memory</span><b><span lang="vi">Thiết bị</span><span lang="en">Device</span></b><small><span lang="vi">RAM, bộ nhớ, nhiệt độ &amp; Chi tiết pin</span><span lang="en">RAM, storage, temp &amp; Battery details</span></small></li>
+    <li><span class="ms" aria-hidden="true">dashboard</span><b><span lang="vi">Tất cả trong một</span><span lang="en">All in one</span></b><small><span lang="vi">Game, Focus, công tắc &amp; trận gần nhất</span><span lang="en">Games, Focus, switches &amp; last play</span></small></li>
+  </ul>
+  <p class="wd-note"><span class="ms" aria-hidden="true">verified_user</span><span lang="vi">Widget màn hình chính thuộc Cryo PRO. Công tắc đổi thiết lập hoặc đóng băng app trên widget cần Shizuku; Android giới hạn tần suất cập nhật tự động nên bạn có thể chạm nút làm mới bất cứ lúc nào.</span><span lang="en">Home-screen widgets are part of Cryo PRO. Switches that change settings or freeze apps still need Shizuku; Android limits background widget refreshes, so tap refresh anytime for live numbers.</span></p>
+</section>
+
 <!-- ============ Miễn phí & PRO, quyền riêng tư ============ -->
 <section class="price wrap" id="pricing" aria-labelledby="price-title" data-amb="s">
   <h2 id="price-title" class="h2"><span lang="vi">Miễn phí, có quảng cáo. Hoặc <span class="x-w" data-x="w">PRO.</span></span><span lang="en">Free with ads. Or <span class="x-w" data-x="w">PRO.</span></span></h2>
@@ -852,14 +988,14 @@
     <div class="plan plan-free">
       <h3><span lang="vi"><span class="x-t" data-x="t">Miễn phí</span></span><span lang="en"><span class="x-t" data-x="t">Free</span></span></h3>
       <ul class="perks">
-        <li><span class="ms" aria-hidden="true">check</span><span lang="vi">Đủ mọi tính năng, có quảng cáo. Thêm game <b>không tốn lượt</b> khi chưa kết nối Shizuku.</span><span lang="en">Every feature, with ads. Adding a game is <b>free</b> while Shizuku is not connected.</span></li>
+        <li><span class="ms" aria-hidden="true">check</span><span lang="vi">Đủ mọi tính năng trong app, có quảng cáo. Thêm game <b>không tốn lượt</b> khi chưa kết nối Shizuku.</span><span lang="en">Every in-app feature, with ads. Adding a game is <b>free</b> while Shizuku is not connected.</span></li>
         <li><span class="ms" aria-hidden="true">bolt</span><span lang="vi">Bật một tính năng, đóng băng một app, hoặc thêm game khi đã kết nối Shizuku dùng 1 lượt trong số lượt miễn phí.</span><span lang="en">Turning on a feature, freezing an app, or adding a game with Shizuku connected uses 1 action from your free balance.</span></li>
         <li><span class="ms" aria-hidden="true">smart_display</span><span lang="vi">Xem video có thưởng để nhận thêm lượt bất cứ lúc nào.</span><span lang="en">Watch a rewarded video to add more actions anytime.</span></li>
       </ul>
       <div class="free-note">
         <span class="ms" aria-hidden="true">verified_user</span>
-        <span lang="vi">Không cần tài khoản, không giới hạn tính năng theo gói — bản Miễn phí và Cryo PRO dùng chung cùng một bộ công cụ.</span>
-        <span lang="en">No account required, no feature paywall — Free and Cryo PRO include the exact same toolset.</span>
+        <span lang="vi">Không cần tài khoản — bản Miễn phí có đủ mọi công cụ chính trong app; Cryo PRO gỡ quảng cáo, không giới hạn lượt và mở khóa 7 widget màn hình chính.</span>
+        <span lang="en">No account required — Free includes every core in-app tool; Cryo PRO removes ads, unlocks unlimited actions and includes 7 home-screen widgets.</span>
       </div>
     </div>
     <div class="plan plan-pro" id="pro-plan-card" data-plan="monthly">
@@ -869,7 +1005,7 @@
       <span class="shape pro-badge" data-shape="3" aria-hidden="true"><svg viewBox="0 0 100 100"><path/></svg><b>PRO</b></span>
       <h3>Cryo <span class="x-w" data-x="w">PRO</span></h3>
 
-      <!-- Bộ chọn 3 gói tương tác y hệt QuotaRefillDialog.kt (v1.0.79 / v1.0.80) -->
+      <!-- Bộ chọn 3 gói tương tác y hệt QuotaRefillDialog.kt -->
       <div class="pm-plans" role="radiogroup" aria-label="Chọn gói Cryo PRO / Choose your Cryo PRO plan">
         <button type="button" role="radio" class="pm-opt" data-plan="weekly" aria-checked="false">
           <span class="pm-rad" aria-hidden="true"></span>
@@ -911,6 +1047,7 @@
       <ul class="perks pm-perks">
         <li><span class="ms" aria-hidden="true">block</span><span lang="vi">Không quảng cáo trong Cryo.</span><span lang="en">No ads in Cryo.</span></li>
         <li><span class="ms" aria-hidden="true">all_inclusive</span><span lang="vi">Không giới hạn lượt thao tác.</span><span lang="en">Unlimited actions.</span></li>
+        <li><span class="ms" aria-hidden="true">widgets</span><span lang="vi">7 widget màn hình chính (3 kiểu Rực rỡ, Sân khấu, Áp phích), tuỳ chỉnh từng widget.</span><span lang="en">7 home-screen widgets (Vivid, Stage &amp; Poster styles), customizable per widget.</span></li>
         <li id="pm-perk-3"><span class="ms" aria-hidden="true">subscriptions</span><span class="pm-p3-sub"><span lang="vi">Hủy bất cứ lúc nào trên Google Play; có thể nâng lên gói Tháng hoặc Vĩnh viễn ngay trong app.</span><span lang="en">Cancel anytime on Google Play; upgrade to Monthly or Lifetime right inside Cryo.</span></span><span class="pm-p3-life"><span lang="vi">Dùng trọn đời, trả một lần và gắn với tài khoản Google Play trên máy.</span><span lang="en">Lifetime access, one payment tied to the Google Play account on your device.</span></span></li>
       </ul>
 
@@ -984,8 +1121,15 @@
     <details>
       <summary><span lang="vi">Gói Cryo PRO theo tuần, theo tháng và Vĩnh viễn khác nhau thế nào?</span><span lang="en">How do the Weekly, Monthly and Lifetime Cryo PRO plans differ?</span><span class="qa-ic" aria-hidden="true"><span class="ms">add</span></span></summary>
       <div class="qa-a">
-        <p lang="vi">Cả ba gói đều cho cùng quyền lợi PRO: gỡ toàn bộ quảng cáo và mở không giới hạn lượt thao tác. Gói Theo tuần và Theo tháng tự động gia hạn qua Google Play và hủy bất cứ lúc nào trong phần Gói thuê bao trên Google Play; đang ở gói Tuần có thể nâng lên gói Tháng hoặc Vĩnh viễn ngay trong Cryo mà không bị mua trùng. Gói Vĩnh viễn thanh toán một lần duy nhất, không gia hạn, gắn với tài khoản Google Play trên máy.</p>
-        <p lang="en">All three plans unlock the exact same PRO benefits: no ads and unlimited actions. Weekly and Monthly auto-renew through Google Play and can be canceled anytime under Google Play subscriptions; weekly subscribers can switch to Monthly or upgrade to Lifetime right inside Cryo without duplicate billing. Lifetime is a one-time payment with no renewal, tied to your Google Play account.</p>
+        <p lang="vi">Cả ba gói đều cho cùng quyền lợi PRO: gỡ toàn bộ quảng cáo, mở không giới hạn lượt thao tác và dùng trọn bộ 7 widget màn hình chính (3 kiểu Rực rỡ, Sân khấu, Áp phích). Gói Theo tuần và Theo tháng tự động gia hạn qua Google Play và hủy bất cứ lúc nào trong phần Gói thuê bao trên Google Play; đang ở gói Tuần có thể nâng lên gói Tháng hoặc Vĩnh viễn ngay trong Cryo mà không bị mua trùng. Gói Vĩnh viễn thanh toán một lần duy nhất, không gia hạn, gắn với tài khoản Google Play trên máy.</p>
+        <p lang="en">All three plans unlock the exact same PRO benefits: no ads, unlimited actions, and all 7 home-screen widgets (Vivid, Stage &amp; Poster styles). Weekly and Monthly auto-renew through Google Play and can be canceled anytime under Google Play subscriptions; weekly subscribers can switch to Monthly or upgrade to Lifetime right inside Cryo without duplicate billing. Lifetime is a one-time payment with no renewal, tied to your Google Play account.</p>
+      </div>
+    </details>
+    <details>
+      <summary><span lang="vi">Widget màn hình chính có cần Shizuku không?</span><span lang="en">Do home-screen widgets need Shizuku?</span><span class="qa-ic" aria-hidden="true"><span class="ms">add</span></span></summary>
+      <div class="qa-a">
+        <p lang="vi">Widget màn hình chính thuộc Cryo PRO. Bạn có thể mở game, xem RAM trống, bộ nhớ trống, nhiệt độ và Chi tiết pin ngay trên màn hình chính mà không cần Shizuku. Các công tắc trên widget đổi thiết lập hệ thống (độ phân giải, Focus Mode, đóng băng/rã đông app) hoặc đọc CPU/GPU vẫn cần Shizuku như trong app.</p>
+        <p lang="en">Home-screen widgets are part of Cryo PRO. Launching games and checking free RAM, storage, temperature and Battery details work without Shizuku. Widget switches that change system settings (resolution, Focus Mode, freezing/unfreezing apps) or read CPU/GPU still need Shizuku, just like inside the app.</p>
       </div>
     </details>
     <details>
@@ -1050,7 +1194,7 @@
 
 <script src="assets/polar.js?v=e293f86a" defer></script>
 <script src="assets/numerals.js?v=73d9e727" defer></script>
-<script src="assets/site.js?v=88136b34" defer></script>
-<script src="assets/fx.js?v=7b168a9b" defer></script>
+<script src="assets/site.js?v=dd65f15d" defer></script>
+<script src="assets/fx.js?v=de5af4c7" defer></script>
 </body>
 </html>

@@ -384,19 +384,25 @@
     });
   }
   if (fine && !reduced) {
-    addEventListener('pointermove', (e) => {
-      if (e.pointerType !== 'mouse') return;
+    let swRaf = 0, swX = 0, swY = 0;
+    const swFlush = () => {
+      swRaf = 0;
       swells.forEach((s) => {
         if (!s.inView && !s.hot) return;
         if (s.k.busy || !shown(s.k.vis)) return;
         const r = s.k.el.getBoundingClientRect(), R = fsOf(s) * s.opt.reach, pad = R * 1.6;
-        const near = e.clientX > r.left - pad && e.clientX < r.right + pad && e.clientY > r.top - pad && e.clientY < r.bottom + pad;
+        const near = swX > r.left - pad && swX < r.right + pad && swY > r.top - pad && swY < r.bottom + pad;
         if (!near && !s.hot) return;
         /* Ô chữ + toạ độ tâm từng chữ đo một lần lúc đứng yên (pin); đổi cỡ/ngôn ngữ thì gỡ ra và đo lại lần sau. */
         if (!pin(s.k, s.opt)) return;
         s.hot = near;
-        swellTo(s, e.clientX, e.clientY, r, near, SWELL);
+        swellTo(s, swX, swY, r, near, SWELL);
       });
+    };
+    addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      swX = e.clientX; swY = e.clientY;
+      if (!swRaf) swRaf = requestAnimationFrame(swFlush);
     }, { passive: true });
     d.addEventListener('mouseout', (e) => { if (!e.relatedTarget) swells.forEach((s) => { s.hot = false; s.kit.forEach((L) => L.u.to(0, SWELL)); }); });
   }
@@ -722,8 +728,8 @@
     let el = null, blob = null, hel = null, ring = null;
     const ensure = () => { if (!el) { [el, blob] = mk('m3-cursor'); [hel, ring] = mk('m3-cursor m3-halo'); } };
     if (fine) root.classList.add('cur-on');
-    const HIT = 'a[href], button, summary, [role="switch"], [role="radio"], .ov, input[type="range"]';
-    const MAG = '.btn, .top-nav a, .brand, .seg button, .swatches button, .play-badge, .foot-links a, .more summary, .rp-close';
+    const HIT = 'a[href], button, summary, [role="switch"], [role="radio"], [role="button"], [role="tab"], .qa-ic, .ov, input[type="range"]';
+    const MAG = '.btn, .top-nav a, .brand, .seg button, .swatches button, .play-badge, .foot-links a, .more summary, .qa-ic, .rp-close, .rp-play, .a-sw, .res-presets button, .mon-tog, .ov-head, .ov-cht, .ov-afk, .ov-opt, .onb-theme, .onb-skip, .onb-back, .onb-cta, .onb-rail button, .fg-tabs button, .gp-chips button, .fz-lv, .pm-opt, .hub-nav button, .wd-tab, .wd-sw, .wd-res button, .wd-ref, .wd-play, .wd-pill';
     /* Chữ "Cryo" cuối trang không dùng thấu kính: để hiệu ứng phình chữ tự nói. */
     const LENS = '.hero-h, .h2, .kin-row, .fx-h';
     /* Thấu kính CHỈ khi con trỏ nằm trên phần có chữ (user #303: rê ra khoảng trống bên phải tiêu đề mà con trỏ vẫn to —
@@ -775,8 +781,9 @@
        1 điểm ảnh để đọc độ phủ; nhớ theo chuỗi màu. */
     const probe = d.createElement('canvas').getContext('2d', { willReadFrequently: true });
     probe.canvas.width = probe.canvas.height = 1;
-    const solid = (t) => {
+    const solid = (t, force) => {
       if (t.querySelector('img')) return true;
+      if (!force && t.cryoSolid !== undefined) return t.cryoSolid;
       const cs = getComputedStyle(t), bg = cs.backgroundColor + cs.backgroundImage;
       if (t.cryoBg !== bg) {
         probe.clearRect(0, 0, 1, 1); probe.fillStyle = 'transparent'; probe.fillStyle = cs.backgroundColor; probe.fillRect(0, 0, 1, 1);
@@ -836,38 +843,46 @@
       const t = node && node.closest ? node.closest(HIT) : null;
       if (t !== tgt) {
         if (tgt && mags.has(tgt)) magnet(tgt, 0, 0);
+        if (t) { t.cryoSolid = undefined; t.cryoRad = undefined; }
         tgt = t;
       }
       lens = !t && !touch && node && node.closest ? lensOf(node) : null;
     }
-    /* Khung + bán kính THẬT của nút, đọc lại mỗi lần (nút bấm vuông góc lại, nút bật/tắt đổi dáng → con trỏ bám theo).
+    /* Khung + bán kính THẬT của nút (bán kính nhớ theo lần vào nút, xoá khi bấm/thả để vẫn bám khi nút đổi dáng).
        Huy hiệu Google Play: lấy đúng vùng có màu của ảnh. Chữ/logo không viền: chừa lề và bo tối thiểu như một viên thuốc. */
-    function frame(t) {
+    function frame(t, force) {
       const img = t.matches('.play-badge') && [...t.querySelectorAll('img')].find((i) => i.getClientRects().length);
       if (img) {
         const r = img.getBoundingClientRect(), b = BADGE[img.lang] || BADGE.en, ix = r.width * b[0], iy = r.height * b[1];
         return { l: r.left + ix, t: r.top + iy, w: r.width - ix * 2, h: r.height - iy * 2, r: (r.height - iy * 2) * b[2] };
       }
-      const r = t.getBoundingClientRect(), v = getComputedStyle(t).borderTopLeftRadius, n = parseFloat(v) || 0;
+      const r = t.getBoundingClientRect();
+      const v = (!force && t.cryoRad !== undefined) ? t.cryoRad : (t.cryoRad = getComputedStyle(t).borderTopLeftRadius);
+      const n = parseFloat(v) || 0;
       let rad = Math.min(r.height / 2, r.width / 2, /%$/.test(v) ? Math.min(r.width, r.height) * n / 100 : n), pad = 0;
       if (rad < 6) { pad = 6; rad = Math.min(14, (r.height + 12) / 2) - pad; }
       return { l: r.left - pad, t: r.top - pad, w: r.width + pad * 2, h: r.height + pad * 2, r: rad + pad };
     }
-    function update() {
+    function update(force) {
       if (tgt && !tgt.isConnected) tgt = null;
       let halo = null;
       if (tgt) {
-        const r = tgt.getBoundingClientRect();
+        const r = tgt.getBoundingClientRect(), isMag = tgt.matches(MAG);
         if (tgt.matches('input[type="range"]')) { kind = 'free'; size(8); chase(); }
-        else if (!r.width || r.height > 78 || r.width > 460) { kind = 'soft'; size(44); chase(); }
+        else if (!r.width || r.height > (isMag ? 132 : 84) || r.width > (isMag ? 680 : 480)) { kind = 'soft'; size(44); chase(); }
         else {
-          const f = frame(tgt), m = mags.get(tgt);
+          const f = frame(tgt, force), m = mags.get(tgt);
           const cx = f.l + f.w / 2 - (m ? m.x.x : 0), cy = f.t + f.h / 2 - (m ? m.y.x : 0), dx = px - cx, dy = py - cy;
           let mx = 0, my = 0;
-          /* Nam châm chỉ cho chuột: dưới ngón tay thì nút nhích theo chỉ làm lệch chỗ vừa chạm. */
-          if (!touch && tgt.matches(MAG)) { mx = clamp(dx * 0.16, -7, 7); my = clamp(dy * 0.22, -5, 5); magnet(tgt, mx, my); }
+          /* Nam châm chỉ cho chuột: nút vừa/nhỏ nhích ±7/±5 px, thẻ lựa chọn rộng nhích nhẹ ±3,5/±2,5 px cho đầm tay. */
+          if (!touch && isMag && !tgt.closest('.ov.drag')) {
+            const big = f.w > 220 || f.h > 56;
+            mx = clamp(dx * (big ? 0.06 : 0.16), big ? -3.5 : -7, big ? 3.5 : 7);
+            my = clamp(dy * (big ? 0.09 : 0.22), big ? -2.5 : -5, big ? 2.5 : 5);
+            magnet(tgt, mx, my);
+          }
           const g = { x: cx + mx + dx * 0.05, y: cy + my + dy * 0.05, w: f.w, h: f.h, r: f.r };
-          if (solid(tgt)) { halo = g; kind = 'halo'; size(6); chase(); }
+          if (solid(tgt, force)) { halo = g; kind = 'halo'; size(6); chase(); }
           else {
             if (kind !== 'shape') R.set(shownR);
             kind = 'shape';
@@ -897,19 +912,25 @@
     /* Bấm / thả: nút đổi dáng và đổi màu trong ~0,3 s — bám theo từng khung trong lúc đó. */
     function track(ms) {
       clearTimeout(follow); let on = true; follow = setTimeout(() => { on = false; }, ms);
-      const loop = () => { if (!on || !inside) return; update(); requestAnimationFrame(loop); };
+      const loop = () => { if (!on || !inside) return; update(true); requestAnimationFrame(loop); };
       requestAnimationFrame(loop);
     }
     const toMouse = () => { touch = false; root.classList.add('cur-on'); };
+    let moveRaf = 0, moveNode = null;
+    const flushMove = () => {
+      moveRaf = 0;
+      if (touch) return;
+      if (!inside) { inside = true; X.set(px); Y.set(py); O.to(1, SPEC.m3FastEffects); }
+      pick(moveNode); update(false);
+    };
     addEventListener('pointermove', (e) => {
       /* Chạm: khối con trỏ không dùng (xem tapFx bên dưới). */
       if (e.pointerType === 'touch') return;
       /* Bút trên máy có chuột: trả con trỏ gốc của hệ thống (không thì không còn con trỏ nào hiện). */
       if (e.pointerType !== 'mouse') { O.to(0, SPEC.m3FastEffects); hO.to(0, SPEC.m3FastEffects); inside = false; ringOut = false; root.classList.remove('cur-on'); return; }
       toMouse();
-      px = e.clientX; py = e.clientY;
-      if (!inside) { inside = true; X.set(px); Y.set(py); O.to(1, SPEC.m3FastEffects); }
-      pick(e.target); update();
+      px = e.clientX; py = e.clientY; moveNode = e.target;
+      if (!moveRaf) moveRaf = requestAnimationFrame(flushMove);
     }, { passive: true });
     /* Lúc cuộn, phần tử dưới con trỏ đổi theo: dò lại (hit-test, ép bố cục) tối đa ~8 lần/giây, không phải mỗi sự kiện. */
     let probeT = 0;
@@ -942,7 +963,7 @@
      tại chỗ ngón. Chỉ là vài phần tử position:fixed chạy bằng chuyển tiếp CSS — không vòng rAF, không chặn sự kiện. */
   (function tapFx() {
     if (reduced) return;
-    const HIT = 'a[href], button, summary, [role="switch"], [role="radio"]';
+    const HIT = 'a[href], button, summary, [role="switch"], [role="radio"], [role="button"], [role="tab"]';
     const TAP_MS = 90, SLOP = 10;
     let st = null, host = null;
     const shapeOf = (t) => {
@@ -1086,7 +1107,8 @@
     const ob = {
       w, cv, ctx: cv.getContext('2d'), i,
       A: shapePts(SHAPES[names[0]] || SHAPES.cookie9, 150), B: shapePts(SHAPES[names[1] || names[0]] || SHAPES.flower, 150),
-      roles: (w.dataset.c || 'primary tertiary').split(' '), dep: +w.dataset.depth || 0.3, col: null, on: false, timer: 0,
+      roles: (w.dataset.c || 'primary tertiary').split(' '), dep: +w.dataset.depth || 0.3, col: null,
+      on: false, drawn: false, in: false, wantIn: false, hero: !!w.closest('.hero'), timer: 0,
     };
     const o = owner(() => { ob.dirty = true; queueOrbs(); });
     ob.u = new Spring(0, 0.001, o); ob.rot = new Spring(+w.dataset.rot || 0, 0.05, o);
@@ -1104,7 +1126,7 @@
   /* Khối "đất sét" tối ưu: 8 lớp đùn + bóng radial gradient thay cho 35 lớp + 3 shadowBlur 75px (cắt ~10x chi phí vẽ). */
   function render(ob) {
     const cv = ob.cv, W = cv.clientWidth, Hh = cv.clientHeight;
-    if (!W || !Hh) return;
+    if (!W || !Hh) return false;
     if (!ob.col) colors(ob);
     const dpr = Math.min(1.25, devicePixelRatio || 1), pw = Math.round(W * dpr), ph = Math.round(Hh * dpr);
     if (cv.width !== pw || cv.height !== ph) { cv.width = pw; cv.height = ph; }
@@ -1150,16 +1172,38 @@
     sp.addColorStop(0, 'rgba(255,255,255,.3)'); sp.addColorStop(1, 'rgba(255,255,255,0)');
     c.fillStyle = sp; c.fillRect(0, 0, W, Hh);
     c.restore();
+    ob.drawn = true;
+    return true;
   }
-  /* Vẽ lại khối gom về một nhịp rAF, tối đa ~18 lần/giây và bỏ qua khi đang cuộn. */
+  /* Hiện khối mượt trên compositor (opacity + scale + rotate): chỉ gắn .orb-in SAU khi canvas đã vẽ xong ít nhất một khung
+     ở trạng thái ẩn, nên không bao giờ hiện đột ngột rồi đứng trơ. */
+  function revealOrb(ob) {
+    if (ob.in) return;
+    if (!ob.drawn && !render(ob)) { ob.wantIn = true; ob.dirty = true; queueOrbs(); return; }
+    ob.in = true; ob.wantIn = false;
+    if (reduced) { ob.w.classList.add('orb-in'); return; }
+    requestAnimationFrame(() => requestAnimationFrame(() => ob.w.classList.add('orb-in')));
+  }
+  /* Vẽ lại khối gom về một nhịp rAF: lần vẽ đầu của khối chưa vẽ chạy ngay (không chờ dừng cuộn 110 ms → hết bật đột ngột
+     khi cuộn tới); các khung đổi dáng định kỳ giữ giới hạn ~18 fps và tạm dừng lúc đang cuộn. */
   let orbRaf = 0, orbLast = 0;
   function queueOrbs() { if (!orbRaf) orbRaf = requestAnimationFrame(flushOrbs); }
   function flushOrbs(t) {
     orbRaf = 0;
     if (d.hidden) return;
-    if (t - orbLast < 52 || t - M.view.t < 110) { queueOrbs(); return; }
-    orbLast = t;
-    orbs.forEach((ob) => { if (ob.dirty) { ob.dirty = false; render(ob); } });
+    const quiet = t - orbLast >= 52 && t - M.view.t >= 110;
+    let more = false;
+    orbs.forEach((ob) => {
+      if (!ob.dirty) return;
+      if (!ob.drawn) {
+        if (render(ob)) { ob.dirty = false; if (ob.wantIn) revealOrb(ob); }
+        else if (ob.on) more = true;
+      } else if (quiet) {
+        ob.dirty = false; render(ob);
+      } else more = true;
+    });
+    if (quiet) orbLast = t;
+    if (more) queueOrbs();
   }
   /* Thị sai theo chuột và theo vị trí cuộn của mục chứa khối. Vị trí mục đo sẵn (toạ độ trang) để lúc cuộn không phải
      đọc bố cục mỗi khung. */
@@ -1193,19 +1237,29 @@
       ob.u.to(ob.u.t > 0.5 ? 0 : 1, SPEC.m3SlowSpatial);
       ob.rot.to(ob.rot.t + (ob.i % 2 ? -1 : 1) * (50 + ob.i * 17), SPEC.m3SlowSpatial);
     };
-    io(orbs.map((ob) => ob.w), { rootMargin: '120px 0px' }, (w, on) => {
+    io(orbs.map((ob) => ob.w), { rootMargin: '260px 0px' }, (w, on) => {
       const ob = orbs.find((x) => x.w === w);
       ob.on = on;
       w.classList.toggle('live', on);
       clearInterval(ob.timer);
       if (!on) return;
       geo(ob); ob.dirty = true; queueOrbs(); place.apply();
+      if (ob.wantIn && ob.drawn) revealOrb(ob);
       /* Trên điện thoại giữ khối đứng dáng (chỉ nổi/thị sai trên compositor), máy tính đổi dáng định kỳ. */
       if (fine && !reduced && !ob.w.classList.contains('far')) ob.timer = setInterval(() => { if (!d.hidden) morph(ob); }, 8200 + ob.i * 1500);
     });
+    const revealHero = () => orbs.forEach((ob) => { if (ob.hero) revealOrb(ob); });
+    if (root.classList.contains('booted')) revealHero();
+    else d.addEventListener('cryo:intro', revealHero, { once: true });
+    io(orbs.filter((ob) => !ob.hero).map((ob) => ob.w), { threshold: 0.02, rootMargin: '0px 0px -3% 0px' }, (w, on, o) => {
+      if (!on) return;
+      const ob = orbs.find((x) => x.w === w);
+      revealOrb(ob);
+      if (ob.in && o) o.unobserve(w);
+    });
     /* Đổi màu chủ đề: đọc lại màu và vẽ lại ngay (trước khi trình duyệt chụp trạng thái mới cho hiệu ứng lộ màu). */
     new MutationObserver(() => orbs.forEach((ob) => { ob.col = null; if (ob.on) render(ob); })).observe(root, { attributes: true, attributeFilter: ['data-scheme'] });
-    addEventListener('resize', later(() => orbs.forEach((ob) => { if (ob.on) { geo(ob); render(ob); } }), 150));
+    addEventListener('resize', later(() => orbs.forEach((ob) => { if (ob.on) { geo(ob); if (render(ob) && ob.wantIn) revealOrb(ob); } }), 150));
     (d.fonts && d.fonts.ready ? d.fonts.ready : Promise.resolve()).then(() => orbs.forEach((ob) => { if (ob.on) geo(ob); }));
     if ('ResizeObserver' in window) new ResizeObserver(later(() => { orbs.forEach((ob) => { if (ob.on) geo(ob); }); place.apply(); }, 100)).observe(d.body);
   }
@@ -1396,13 +1450,19 @@
       card.style.transform = still ? '' : 'perspective(1000px) rotateX(' + rx.x.toFixed(2) + 'deg) rotateY(' + ry.x.toFixed(2) + 'deg)';
     });
     const rx = new Spring(0, 0.01, o), ry = new Spring(0, 0.01, o);
+    let cardRect = null;
+    const clearCardRect = () => { cardRect = null; };
+    addEventListener('scroll', clearCardRect, { passive: true });
+    addEventListener('resize', clearCardRect, { passive: true });
+    card.addEventListener('pointerenter', () => { cardRect = card.getBoundingClientRect(); });
     card.addEventListener('pointermove', (e) => {
       if (e.pointerType !== 'mouse') return;
-      const r = card.getBoundingClientRect(), u = (e.clientX - r.left) / r.width, v = (e.clientY - r.top) / r.height;
+      const r = cardRect || (cardRect = card.getBoundingClientRect());
+      const u = (e.clientX - r.left) / r.width, v = (e.clientY - r.top) / r.height;
       ry.to((u - 0.5) * 9, SPEC.m3Spatial); rx.to(-(v - 0.5) * 7, SPEC.m3Spatial);
       shine.style.setProperty('--mx', (u * 100).toFixed(1) + '%'); shine.style.setProperty('--my', (v * 100).toFixed(1) + '%');
     });
-    card.addEventListener('pointerleave', () => { rx.to(0, SPEC.m3Spatial); ry.to(0, SPEC.m3Spatial); });
+    card.addEventListener('pointerleave', () => { cardRect = null; rx.to(0, SPEC.m3Spatial); ry.to(0, SPEC.m3Spatial); });
   })();
 
   /* ================= Ánh nền đổi tông theo mục ================= */

@@ -1265,10 +1265,10 @@
      đầu lúc mở rộng (app chỉ đặt FPS ở đó) hiện đúng thứ app hiện khi chưa có số FPS: chữ "Cryo"; không Shizuku thì
      "FPS cần Shizuku". */
   const OVT = {
-    vi: { col: 'Thu gọn', hint: 'cần Shizuku', focus: '❄ Focus · 10 app L2', buf: 'Bộ đệm game: 70%', nat: 'Gốc (100%)', bat: 'PIN',
+    vi: { col: 'Thu gọn', hint: 'cần Shizuku', focus: '❄ Focus · 10 app L2', buf: 'Bộ đệm game: 70%', nat: 'Gốc (100%)', wifi: 'Wi-Fi độ trễ thấp:', wifiOn: 'đang bật', bat: 'PIN',
       pct: (a, b) => 'TB ' + a + '% · cao nhất ' + b + '%', deg: (a, b) => 'TB ' + a + '° · cao nhất ' + b + '°', start: '1 phút trước', now: 'bây giờ',
       afk: 'TẮT MH', opt: '⚡ TỐI ƯU', done: '✓ XONG', noshz: 'Chưa kích hoạt Shizuku', expand: 'Mở rộng cửa sổ theo dõi', collapse: 'Thu gọn cửa sổ theo dõi' },
-    en: { col: 'Collapse', hint: 'needs Shizuku', focus: '❄ Focus · 10 apps L2', buf: 'Game buffer: 70%', nat: 'Full resolution (100%)', bat: 'BAT',
+    en: { col: 'Collapse', hint: 'needs Shizuku', focus: '❄ Focus · 10 apps L2', buf: 'Game buffer: 70%', nat: 'Full resolution (100%)', wifi: 'Low-latency Wi-Fi:', wifiOn: 'on', bat: 'BAT',
       pct: (a, b) => 'avg ' + a + '% · peak ' + b + '%', deg: (a, b) => 'avg ' + a + '° · peak ' + b + '°', start: '1 min ago', now: 'now',
       afk: 'SCREEN OFF', opt: '⚡ OPTIMIZE', done: '✓ DONE', noshz: 'Shizuku Not Active', expand: 'Expand the floating monitor', collapse: 'Collapse the floating monitor' },
   };
@@ -1396,6 +1396,7 @@
       if (!open) return;
       ds.innerHTML = '<span class="ov-sdot" style="background:' + (shz ? '#10b981' : 'var(--on-surface-v)') + '"></span><span style="color:' +
         (shz ? '#10b981' : 'var(--on-surface-v)') + '">' + (shz ? t.buf : t.nat) + '</span>';
+      wf.innerHTML = shz ? '<span>' + t.wifi + '</span><b>' + t.wifiOn + '</b>' : '';
       // Bảng: hàng nào có mặt theo khả năng đọc của máy, không theo giá trị.
       const used = 11 - st.ram, rows = [];
       if (shz) {
@@ -1463,12 +1464,12 @@
       c.fillStyle = prim; c.beginPath(); c.arc(W, y(s[N - 1]), 2 * unit, 0, Math.PI * 2); c.fill();
     }
     ov.innerHTML = '<div class="ov-head" role="button" tabindex="0"></div><div class="ov-chip"></div>' +
-      '<div class="ov-x"><div class="ov-hr"></div><div class="ov-ds"></div><span class="ov-game">Polar Run</span>' +
+      '<div class="ov-x"><div class="ov-hr"></div><div class="ov-ds"></div><div class="ov-wf"></div><span class="ov-game">Polar Run</span>' +
       '<div class="ov-ch"><button type="button" class="ov-cht"></button><canvas class="ov-plot" aria-hidden="true"></canvas></div>' +
       '<div class="ov-tb"></div><div class="ov-hr" style="margin-top:calc(8 * var(--dp))"></div>' +
       '<div class="ov-btns"><button type="button" class="ov-afk"></button><button type="button" class="ov-opt"></button></div></div>' +
       '<span class="ov-grip">' + SVG.grip + '</span>';
-    const head = $('.ov-head', ov), chip = $('.ov-chip', ov), ds = $('.ov-ds', ov), cht = $('.ov-cht', ov), plot = $('.ov-plot', ov);
+    const head = $('.ov-head', ov), chip = $('.ov-chip', ov), ds = $('.ov-ds', ov), wf = $('.ov-wf', ov), cht = $('.ov-cht', ov), plot = $('.ov-plot', ov);
     const tb = $('.ov-tb', ov), afkB = $('.ov-afk', ov), optB = $('.ov-opt', ov);
     const toast = d.createElement('div'); toast.className = 'toast'; toast.setAttribute('role', 'status'); scr.appendChild(toast);
     const say = (msg) => { toast.textContent = msg; toast.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove('on'), 2000); };
@@ -2470,9 +2471,9 @@
             t: 'Focus Mode (đóng băng app nền)',
             tag: 'Tạm dừng các ứng dụng nền chưa ghim trong lúc game bạn chọn đang mở, tự rã đông khi bạn thoát.',
             blocks: [
-              ['good', 'check_circle', 'GIÚP GÌ', ['Ngăn app bạn không dùng tiếp tục chạy ngầm trong lúc chơi.', 'Có 4 mức từ L1 Nhẹ tới L4 Tối đa, chỉnh riêng được cho từng game.']],
-              ['limit', 'cancel', 'GIỚI HẠN', ['Không gỡ dữ liệu app và không đụng tới app đang hiện trên màn hình.', 'Từ L2 trở lên, app bị đóng băng sẽ không nhận thông báo cho tới khi rã đông.']],
-              ['how', 'tune', 'CÁCH HOẠT ĐỘNG', ['Gửi lệnh qua Shizuku khi vào game và ghi bản ghi rã đông an toàn.', 'Rời game hoặc gỡ Cryo khi Shizuku chạy đều tự rã đông lại.']],
+              ['good', 'check_circle', 'GIÚP GÌ', ['L1 nén RAM nền vào zRAM và chặn mạng nền (kèm Wi-Fi nền trong Focus Mode trên máy hỗ trợ) mà không đóng app.', 'Từ L2 trở lên đóng hẳn và ngắt mạng khi đang đóng băng; bạn tự mở app thì app có mạng lại tới khi rời app.']],
+              ['limit', 'cancel', 'GIỚI HẠN', ['Không gỡ dữ liệu app và không đụng tới app đang hiện trên màn hình.', 'App hệ thống tự bật lại (trợ lý mặc định, bàn phím…) hiện nhãn Hệ thống giữ chạy thay vì bị đóng lặp; có nút bỏ vai trò trợ lý và rã đông trả lại.']],
+              ['how', 'tune', 'CÁCH HOẠT ĐỘNG', ['Gửi lệnh qua Shizuku khi vào game và ghi bản ghi rã đông an toàn; L4 hỗ trợ cả app ROM đã cập nhật.', 'Rời game hoặc gỡ Cryo khi Shizuku chạy đều tự rã đông lại.']],
               ['warn', 'warning', 'LƯU Ý QUAN TRỌNG', ['Hãy ghim app nhắn tin, báo thức, VPN và ngân hàng trước khi bật.', 'Cần Shizuku để thực thi.']],
             ],
           },
@@ -2480,9 +2481,9 @@
             t: 'Focus Mode (freeze background apps)',
             tag: 'Pauses unpinned background apps while your game is open and unfreezes them when you leave.',
             blocks: [
-              ['good', 'check_circle', 'WHAT IT HELPS WITH', ['Stops unused apps from working in the background while you play.', '4 levels from L1 Light to L4 Extreme, customizable per game.']],
-              ['limit', 'cancel', 'LIMITS', ['Never deletes app data and skips the active foreground app.', 'From L2 up, frozen apps get no notifications until unfrozen.']],
-              ['how', 'tune', 'HOW IT WORKS', ['Runs via Shizuku on game start with an undo log.', 'Leaving the game or uninstalling Cryo while Shizuku runs restores apps.']],
+              ['good', 'check_circle', 'WHAT IT HELPS WITH', ['L1 compacts background RAM to zRAM and blocks background data (plus Wi-Fi in Focus Mode on supported phones) without closing the app.', 'From L2 up, apps close and lose network while frozen; open one yourself and it stays online until you leave it.']],
+              ['limit', 'cancel', 'LIMITS', ['Never deletes app data and skips the active foreground app.', 'Apps your phone keeps restarting (default assistant, keyboard…) show Kept running by system instead of loop-killing; one tap removes the assistant role and thawing restores it.']],
+              ['how', 'tune', 'HOW IT WORKS', ['Runs via Shizuku on game start with an undo log; L4 also works for updated system apps.', 'Leaving the game or uninstalling Cryo while Shizuku runs restores apps.']],
               ['warn', 'warning', 'IMPORTANT NOTES', ['Pin messaging, alarm, VPN and banking apps before enabling.', 'Requires Shizuku.']],
             ],
           },
@@ -2493,7 +2494,7 @@
             t: 'Cửa sổ theo dõi nổi',
             tag: 'Ô thông số gọn gàng nổi trên game: thu gọn chỉ một dòng, chạm vào mở bảng chi tiết và biểu đồ 1 phút.',
             blocks: [
-              ['good', 'check_circle', 'GIÚP GÌ', ['Theo dõi RAM trống, nhiệt pin ngay cả khi chưa kết nối Shizuku.', 'Có thêm FPS, tải CPU/GPU, nút TẮT MH và TỐI ƯU khi có Shizuku.']],
+              ['good', 'check_circle', 'GIÚP GÌ', ['Theo dõi RAM trống, nhiệt pin ngay cả khi chưa kết nối Shizuku.', 'Có thêm FPS, tải CPU/GPU, trạng thái Wi-Fi độ trễ thấp, nút TẮT MH và TỐI ƯU khi có Shizuku.']],
               ['limit', 'cancel', 'GIỚI HẠN', ['Chỉ số nào máy không cho đọc sẽ tự ẩn, không bao giờ hiển thị số đoán.', 'Cần quyền Hiển thị trên các ứng dụng khác của Android.']],
               ['how', 'tune', 'CÁCH HOẠT ĐỘNG', ['Kéo đi bất kỳ đâu, chạm để mở rộng/thu gọn, nhấn giữ đổi cỡ.', 'Lúc thu gọn cập nhật thưa hơn để giảm tải.']],
               ['warn', 'warning', 'LƯU Ý QUAN TRỌNG', ['Một số game chống gian lận cảnh báo mọi cửa sổ nổi — có thể ẩn riêng cho game đó trong Thiết lập cho game này.']],
@@ -2503,10 +2504,33 @@
             t: 'Floating monitor',
             tag: 'Compact overlay over your game: one-line pill when collapsed, full panel with 1-minute chart when tapped.',
             blocks: [
-              ['good', 'check_circle', 'WHAT IT HELPS WITH', ['Shows free RAM and battery temp even without Shizuku.', 'Adds FPS, CPU/GPU load, Screen Off and Optimize buttons with Shizuku.']],
+              ['good', 'check_circle', 'WHAT IT HELPS WITH', ['Shows free RAM and battery temp even without Shizuku.', 'Adds FPS, CPU/GPU load, low-latency Wi-Fi status, Screen Off and Optimize buttons with Shizuku.']],
               ['limit', 'cancel', 'LIMITS', ['Values a phone does not expose are hidden, never guessed.', 'Requires Android "Display over other apps" permission.']],
               ['how', 'tune', 'HOW IT WORKS', ['Drag anywhere, tap to expand or collapse, long-press to resize.', 'Updates less frequently while collapsed to stay lightweight.']],
               ['warn', 'warning', 'IMPORTANT NOTES', ['A few anti-cheat games warn about any overlay — hide it per game under Settings for this game.']],
+            ],
+          },
+        },
+        wd: {
+          ic: 'widgets',
+          vi: {
+            t: '7 Widget màn hình chính (Cryo PRO)',
+            tag: 'Mở game, bật tắt Focus Mode, đổi độ phân giải, đóng băng app và xem Thiết bị ngay ngoài màn hình chính.',
+            blocks: [
+              ['good', 'check_circle', 'GIÚP GÌ', ['7 widget chuyên biệt: Game, Công tắc nhanh, Độ phân giải, Quản lý ứng dụng, Báo cáo, Thiết bị và Tất cả trong một.', '3 kiểu hiển thị (Rực rỡ, Sân khấu, Áp phích), tuỳ chỉnh từng widget hoặc Áp dụng cho tất cả.']],
+              ['limit', 'cancel', 'GIỚI HẠN', ['Widget màn hình chính thuộc gói Cryo PRO (Tuần, Tháng hoặc Vĩnh viễn).', 'Android giới hạn tần suất tự cập nhật widget để tiết kiệm pin — chạm nút làm mới bất cứ lúc nào để lấy số mới.']],
+              ['how', 'tune', 'CÁCH HOẠT ĐỘNG', ['Nhấn giữ màn hình chính › Widget › Cryo để đặt, hoặc đổi kiểu tại Thiết lập › Widget trong Cryo.', 'Widget Thiết bị thêm Chi tiết pin (công suất, thời gian còn lại, số lần sạc Android 14+).']],
+              ['warn', 'warning', 'LƯU Ý QUAN TRỌNG', ['Công tắc trên widget đổi thiết lập hệ thống hoặc đóng băng app vẫn cần Shizuku.']],
+            ],
+          },
+          en: {
+            t: '7 Home-screen widgets (Cryo PRO)',
+            tag: 'Launch games, toggle Focus Mode, switch resolution, freeze apps and check Device status right on your home screen.',
+            blocks: [
+              ['good', 'check_circle', 'WHAT IT HELPS WITH', ['7 focused widgets: Games, Quick switches, Resolution, App manager, Play reports, Device and All in one.', '3 visual styles (Vivid, Stage, Poster), set per widget or Apply to all.']],
+              ['limit', 'cancel', 'LIMITS', ['Home-screen widgets come with Cryo PRO (Weekly, Monthly or Lifetime).', 'Android caps automatic widget refresh intervals — tap refresh anytime for live numbers.']],
+              ['how', 'tune', 'HOW IT WORKS', ['Long-press your home screen › Widgets › Cryo to place, or restyle under Settings › Widgets.', 'Device widget includes Battery details (power draw, time left, charge cycles on Android 14+).']],
+              ['warn', 'warning', 'IMPORTANT NOTES', ['Widget switches that change system settings or freeze apps still need Shizuku.']],
             ],
           },
         },
@@ -2593,6 +2617,121 @@
     }
   })();
 
+  /* ---------- Thanh tab nổi M3 trong điện thoại mở đầu (vc93) ---------- */
+  (function heroNav() {
+    const nav = $('.hub-nav');
+    if (!nav) return;
+    const tabs = $$('button', nav);
+    tabs.forEach((b) => b.addEventListener('click', () => {
+      tabs.forEach((x) => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-selected', String(on)); });
+    }));
+  })();
+
+  /* ---------- Khu trưng bày tương tác 7 Widget màn hình chính (#widgets, Cryo PRO) ---------- */
+  (function widgetsDemo() {
+    const board = $('#wd-board'), styles = $('#wd-styles'), desc = $('#wd-style-desc');
+    if (!board || !styles) return;
+    const STYLE_COPY = {
+      vi: {
+        vivid: 'Rực rỡ: Dải màu theo chủ đề, hình khối 3D mềm theo màu hình nền.',
+        stage: 'Sân khấu: Ánh sáng chiếu từ một phía, game nổi khối 3D dưới đèn.',
+        poster: 'Áp phích: Màu phẳng đậm, chữ thật to, nhãn dán nổi bật.',
+      },
+      en: {
+        vivid: 'Vivid: Theme-color gradient with soft 3D shapes matching your wallpaper.',
+        stage: 'Stage: Light from one side, your game standing in 3D beneath it.',
+        poster: 'Poster: Bold flat color, giant type and stickers.',
+      },
+    };
+    let curStyle = 'vivid';
+    const renderStyle = () => {
+      board.dataset.wstyle = curStyle;
+      if (desc) desc.textContent = STYLE_COPY[lang()][curStyle];
+    };
+    segInit(styles, 'wstyle', (v) => { curStyle = v; renderStyle(); });
+
+    /* Widget Thiết bị: nút làm mới số liệu */
+    const refBtn = $('#wd-ref'), ramEl = $('#wd-ram'), ringFg = $('#wd-ring-fg');
+    const batPct = $('#wd-bat-pct'), batW = $('#wd-bat-w'), batT = $('#wd-bat-t'), refTs = $('#wd-ref-ts');
+    const SAMPLES = [
+      { ram: 5.6, pct: 84, w: 2.1, t: 35.9 },
+      { ram: 5.9, pct: 83, w: 1.9, t: 35.6 },
+      { ram: 5.4, pct: 83, w: 2.3, t: 36.1 },
+    ];
+    let sIdx = 0;
+    const paintDev = (justRefreshed) => {
+      const s = SAMPLES[sIdx % SAMPLES.length];
+      if (ramEl) ramEl.textContent = num(s.ram, 1);
+      if (ringFg) ringFg.style.strokeDashoffset = (201.06 * (1 - s.ram / 11)).toFixed(1);
+      if (batPct) batPct.textContent = s.pct + '%';
+      if (batW) batW.textContent = num(s.w, 1) + ' W';
+      if (batT) batT.textContent = num(s.t, 1) + ' °C';
+      if (refTs && justRefreshed) {
+        const now = new Date(), hh = String(now.getHours()).padStart(2, '0'), mm = String(now.getMinutes()).padStart(2, '0');
+        refTs.textContent = lang() === 'vi' ? 'Đã làm mới lúc ' + hh + ':' + mm + ' · RAM & Chi tiết pin cập nhật' : 'Refreshed at ' + hh + ':' + mm + ' · RAM & Battery details updated';
+      }
+    };
+    if (refBtn) refBtn.addEventListener('click', () => {
+      sIdx++;
+      refBtn.classList.remove('spin'); void refBtn.offsetWidth; refBtn.classList.add('spin');
+      paintDev(true);
+    });
+
+    /* Widget Game: nút Chơi ngay */
+    const playBtn = $('#wd-play'), playLbl = $('#wd-play-lbl');
+    let playT = 0;
+    if (playBtn && playLbl) playBtn.addEventListener('click', () => {
+      clearTimeout(playT);
+      playLbl.textContent = lang() === 'vi' ? 'Đang mở Polar Run…' : 'Opening Polar Run…';
+      playT = setTimeout(() => {
+        playLbl.innerHTML = '<span lang="vi">Chơi ngay</span><span lang="en">Play now</span>';
+      }, 1500);
+    });
+
+    /* Widget Công tắc nhanh */
+    const sws = $$('.wd-sw', board), togSt = $('#wd-tog-st');
+    const paintToggles = () => {
+      const n = sws.filter((b) => b.getAttribute('aria-checked') === 'true').length;
+      if (togSt) togSt.textContent = lang() === 'vi' ? n + '/4 đang bật' : n + '/4 on';
+      sws.forEach((b) => {
+        const on = b.getAttribute('aria-checked') === 'true', sm = $('small', b), k = b.dataset.wsw;
+        if (!sm) return;
+        if (k === 'focus') sm.textContent = on ? (lang() === 'vi' ? 'Mức L2' : 'Level L2') : (lang() === 'vi' ? 'Tắt' : 'Off');
+        else if (k === 'afk') sm.textContent = on ? (lang() === 'vi' ? 'Đang bật' : 'Active') : (lang() === 'vi' ? 'Sẵn sàng' : 'Ready');
+        else sm.textContent = on ? (lang() === 'vi' ? 'Đang bật' : 'On') : (lang() === 'vi' ? 'Tắt' : 'Off');
+      });
+    };
+    sws.forEach((b) => b.addEventListener('click', () => {
+      b.setAttribute('aria-checked', String(b.getAttribute('aria-checked') !== 'true'));
+      paintToggles();
+    }));
+
+    /* Widget Độ phân giải */
+    const resBtns = $$('.wd-res button', board), resNum = $('#wd-res-num'), resPx = $('#wd-res-px'), methodBtn = $('#wd-method');
+    let wv = 70, wBuf = true;
+    const paintScale = () => {
+      if (resNum) resNum.textContent = String(wv);
+      const px = Math.round(wv * wv / 100);
+      if (resPx) resPx.textContent = lang() === 'vi' ? 'Mỗi khung hình vẽ ' + px + '% số điểm ảnh' : 'Each frame renders ' + px + '% of the pixels';
+      if (methodBtn) {
+        methodBtn.setAttribute('aria-pressed', String(wBuf));
+        methodBtn.innerHTML = wBuf
+          ? '<span lang="vi">Bộ đệm game</span><span lang="en">Game buffer</span>'
+          : '<span lang="vi">Toàn màn hình</span><span lang="en">Whole display</span>';
+      }
+    };
+    resBtns.forEach((b) => b.addEventListener('click', () => {
+      wv = +b.dataset.wv;
+      resBtns.forEach((x) => x.setAttribute('aria-checked', String(x === b)));
+      paintScale();
+    }));
+    if (methodBtn) methodBtn.addEventListener('click', () => { wBuf = !wBuf; paintScale(); });
+
+    const refreshAll = () => { renderStyle(); paintDev(false); paintToggles(); paintScale(); };
+    refreshers.push(refreshAll);
+    refreshAll();
+  })();
+
   /* ---------- Bộ chọn gói Cryo PRO (Tuần / Tháng / Vĩnh viễn) ---------- */
   (function proPlans() {
     const card = $('#pro-plan-card');
@@ -2641,18 +2780,23 @@
       setTimeout(() => go(b, { x: 0, y: 0, s: 1, r: 0, o: 1 }, SPEC.stage), 300 + j * 85);
     });
   }
-  /* Điện thoại ở đầu trang nghiêng nhẹ theo chuột. */
+  /* Điện thoại ở đầu trang nghiêng nhẹ theo chuột (nhớ khung .hero để không ép đọc bố cục mỗi pointermove). */
   (function tilt() {
     const hero = $('.hero'), el = $('.hero-tilt');
     if (!hero || !el || reduced || !matchMedia('(pointer: fine)').matches) return;
     const o = owner(() => { el.style.transform = 'rotateX(' + rx.x.toFixed(2) + 'deg) rotateY(' + ry.x.toFixed(2) + 'deg)'; });
     const rx = new Spring(0, 0.01, o), ry = new Spring(0, 0.01, o);
+    let rect = null;
+    const clearRect = () => { rect = null; };
+    addEventListener('scroll', clearRect, { passive: true });
+    addEventListener('resize', clearRect, { passive: true });
+    hero.addEventListener('pointerenter', () => { rect = hero.getBoundingClientRect(); });
     hero.addEventListener('pointermove', (e) => {
-      const r = hero.getBoundingClientRect();
+      const r = rect || (rect = hero.getBoundingClientRect());
       ry.to(((e.clientX - r.left) / r.width - 0.5) * 9, SPEC.gentle);
       rx.to(-((e.clientY - r.top) / r.height - 0.5) * 6, SPEC.gentle);
     });
-    hero.addEventListener('pointerleave', () => { rx.to(0, SPEC.gentle); ry.to(0, SPEC.gentle); });
+    hero.addEventListener('pointerleave', () => { rect = null; rx.to(0, SPEC.gentle); ry.to(0, SPEC.gentle); });
   })();
 
   const fontsReady = d.fonts && d.fonts.ready ? d.fonts.ready : Promise.resolve();
